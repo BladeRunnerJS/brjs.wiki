@@ -1,6 +1,6 @@
 The BladeRunnerJS Wiki contains information about **design discussion** and detail for BladeRunnerJS core. Some of this information may transition to refined documentation over time.
 
-* [BladeRunnerJS Design Discussion list of pages](_pages)
+* [BladeRunnerJS Design Discussion list of pages](wiki/_pages)
 
 ## Official BladeRunnerJS Documentation
 
