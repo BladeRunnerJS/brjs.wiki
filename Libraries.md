@@ -51,3 +51,25 @@ The proposal is to add some optional BladeRunnerJS specific options to the packa
 
 If there is a srcRoot, then when you require something inside a library, it will get rewritten.
 so just as `require('MyLib')` gives you the result of getting `<libraries location>\MyLib\lib\api.js`, so `require('MyLib\MyClass')` will give you the result of getting `<libraries location>\MyLib\lib\MyClass.js` - the srcRoot has been added into the path.
+
+Obviously node.js will not pick this up, so libraries that must work both with BladeRunnerJS and node will need to provide both a srcRoot and a main, and code that uses it will have to know which mechanism to use.
+
+Bundling
+--------
+
+All libraries live in directories in `<libraries location>`.
+
+The bundler will detect attempts to `require(moduleIdentifier)`.
+
+`moduleIdentifier` may be relative (in which case it starts with . or ..) or may refer to a library, or may refer to a module inside a library.
+
+the `moduleIdentifier` is resolved:
+
+* if it is relative, the current path is prepended and then then whole identifier is normalised.
+* if it refers to a library, the package.json is read, and the contents of the main attribute is normalised 
+relative to the library location.
+* if it refers to a module inside a library, the package.json is read.  If there is a srcRoot, the srcRoot is inserted between the library identifier and the rest of the path. The result is normalised.
+
+If the resolved module Identifier refers to a javascript file, then it will be bundled, as will any javascript files it requires, as will any resources in the directory structure between its current directory structure and the top of the libraries directory structure.
+
+The bundler is not able to detect dynamic requires (i.e. where the thing required is a string variable from somewhere else), so these must be included through the alias mechanism, in conjunction with the configuration files (as happens in CT).
