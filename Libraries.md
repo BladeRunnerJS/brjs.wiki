@@ -45,12 +45,12 @@ The proposal is to add some optional BladeRunnerJS specific options to the packa
   "version": "0.0.1",
   "description": "A library.",
   "main": "./lib/api.js",
-  "srcRoot": "./lib"
+  "srcRoot": "./src"
 }
 ```
 
 If there is a srcRoot, then when you require something inside a library, it will get rewritten.
-so just as `require('MyLib')` gives you the result of getting `<libraries location>\MyLib\lib\api.js`, so `require('MyLib\MyClass')` will give you the result of getting `<libraries location>\MyLib\lib\MyClass.js` - the srcRoot has been added into the path.
+so just as `require('MyLib')` gives you the result of getting `<libraries location>\MyLib\lib\api.js`, so `require('MyLib\MyClass')` will give you the result of getting `<libraries location>\MyLib\src\MyClass.js` - the srcRoot has been added into the path.
 
 Obviously node.js will not pick this up, so libraries that must work both with BladeRunnerJS and node will need to provide both a srcRoot and a main, and code that uses it will have to know which mechanism to use.
 
@@ -72,4 +72,23 @@ relative to the library location.
 
 If the resolved module Identifier refers to a javascript file, then it will be bundled, as will any javascript files it requires, as will any resources in the directory structure between its current directory structure and the top of the libraries directory structure.
 
+If the resolved module Identifier does not refer to a javascript file, then we will throw an error.
+
 The bundler is not able to detect dynamic requires (i.e. where the thing required is a string variable from somewhere else), so these must be included through the alias mechanism, in conjunction with the configuration files (as happens in CT).
+
+Working with current code
+-------------------------
+
+The module system will have a boolean configuration that will create globals in the browser.So if you `require('caplin/grid/GridView')`, it will automatically create a global caplin.grid.GridView.
+
+While we support old style code, the bundler must work both with requires and with global references.
+
+so it must detect both
+```javascript
+require('./grid/GridView'); (from within caplin)
+```
+and any reference to 
+```javascript
+caplin.grid.GridView
+```
+As indicating a dependency on the code in <libraries location>/caplin/src/grid/GridView.js.
