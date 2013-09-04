@@ -50,7 +50,7 @@ The proposal is to add some optional BladeRunnerJS specific options to the packa
 ```
 
 If there is a srcRoot, then when you require something inside a library, it will get rewritten.
-so just as `require('MyLib')` gives you the result of getting `<libraries location>\MyLib\lib\api.js`, so `require('MyLib\MyClass')` will give you the result of getting `<libraries location>\MyLib\src\MyClass.js` - the srcRoot has been added into the path.
+so just as `require('MyLib')` gives you the result of getting `<libraries location>\MyLib\lib\api.js`, so `require('MyLib/MyClass')` will give you the result of getting `<libraries location>\MyLib\src\MyClass.js` - the srcRoot has been added into the path.
 
 Obviously node.js will not pick this up, so libraries that must work both with BladeRunnerJS and node will need to provide both a srcRoot and a main, and code that uses it will have to know which mechanism to use.
 
