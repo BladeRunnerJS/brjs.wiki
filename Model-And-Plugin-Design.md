@@ -174,7 +174,7 @@ A model that hopefully supports this directory structure, while abstracting away
 ### Part I
 
 
-!model-design-1.png!
+[[uml/model-design-1.png]]
 
 
 ### Part II
