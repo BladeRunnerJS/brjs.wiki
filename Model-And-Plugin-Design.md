@@ -179,13 +179,13 @@ A model that hopefully supports this directory structure, while abstracting away
 
 ### Part II
 
-!model-design-2.png!
+[[uml/model-design-2.png]]
 
 ## Model Support Classes UML
 
 These classes are used by the model, but are not directly part of it:
 
-!model-support-classes.png!
+[[uml/model-support-classes.png]]
 
 
 
@@ -209,7 +209,7 @@ Plugins are discovered components that implement one of a number of pre-defined 
 
 Plus of course, it was heavily affected by the desire to retain all the advantages of the Caplin version of BladeRunner that we already had.
 
-!plugin-interfaces.png!
+[[uml/plugin-interfaces.png]]
 
 
 ## High Level Exceptions UML
@@ -217,14 +217,14 @@ Plus of course, it was heavily affected by the desire to retain all the advantag
 High level exception classes are used to allow the controller code to determine how error messages should be presented to the user and/or what should happen next:
 
 
-!high-level-exceptions.png!
+[[uml/high-level-exceptions.png]]
 
 
 ## Model Engine Utility UML
 
 The following utility classes are made available so that rich directory models (like the one above), with legacy support and backwards compatibility support can quickly be created and modified:
 
-!model-engine-utilities.png!
+[[uml/model-engine-utilities.png]]
 
 
 ## Code To Handle A Bundle Request
