@@ -4,6 +4,10 @@
   - The URL for the repo is found on the GitHub page
 - change to the **develop** branch
   - `git checkout develop`
+- set up submodules
+  - `git submodule init`
+  - `git submodule update`
+  - when changing branches you might need to run `git submodule update` again if submodules have changed
 - make some changes to files
 - check the **status**
   - `git status`
