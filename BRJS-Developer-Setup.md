@@ -19,8 +19,14 @@ This page walks through the setup for developing core BladeRunnerJS, not BladeRu
  - `git clone git@github.com:BladeRunnerJS/brjs.git`
 - See what branches we have available
  - `git branch -a`
+- Set up the submodules
+ - `git submodule init`
+ - `git submodule update`
 - Checkout the 'develop' branch
  - `git checkout develop`
+
+
+You may need to run `git submodule update` when changing branches if submodules have changed
 
 ## Setup the IDE
 These steps walkthrough setting up Eclipse, if you're using a different IDE you're on your own :)
