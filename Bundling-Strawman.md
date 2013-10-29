@@ -17,8 +17,8 @@ I propose the following source code locations:
 
  - 'src/' (Node style classes)
  - 'caplin-src/' (Caplin style classes)
- - 'lib/' (Node style libs)
- - '???' (Non-node conformant libs)
+ - 'lib/package.json' (Node style libs)
+ - 'lib/' (Non-node conformant libs)
 
 An example of a logical tag that might be supported by a bundler is this:
 
