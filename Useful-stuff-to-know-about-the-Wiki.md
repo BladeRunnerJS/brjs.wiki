@@ -1,4 +1,3 @@
-# Useful stuff to know about the Wiki
 
 ## Markdown Syntax
 There are several useful pages on GitHub markdown syntax.
