@@ -34,7 +34,7 @@ The below is an adaptation from the [Git Flow](http://nvie.com/posts/a-successfu
 | develop | - This is where all the ~~magic~~ development happens <br> - This is a permanent branch for day-to-day development work |
 | feature-X | - A branch off of the **develop** branch to develop a particular feature which makes sense to do in a separate branch |
 
-![](https://raw.github.com/BladeRunnerJS/brjs-wiki-resources/master/git-workflow/workflow.png)
+![](img/git-workflow/workflow.png)
 
 # Pull Requests
 
