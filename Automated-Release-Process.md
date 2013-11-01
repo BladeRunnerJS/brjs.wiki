@@ -5,7 +5,6 @@
 - *Release options are created throughout the sprint* and stored in `releases/<tag.version>.json` in the format:
 ```
 {
-    "tag_name": "tag for this release",	
     "milestone": "milestone",
     "name": "name of the release - probably the same as the tag",
     "description": "release highlights",
