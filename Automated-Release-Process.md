@@ -45,7 +45,7 @@
    - store the upload_url from the response
 
 ## Uploading the binary ##
-- The build uses the `upload_url` field from the response previously as the URL for the zip upload
+- The build uses the `upload_url` field from the previous response as the URL for the zip upload
 	  
 
      
