@@ -29,3 +29,6 @@ The following plug-in interfaces will be required:
  - `FileTransformPlugin`
  - `BundleSourcePlugin`
  - `BundlerPlugin` (which must also provide a `BunlderTagPlugin` implementation)
+
+#### Bundler Source Map Support
+- https://github.com/BladeRunnerJS/brjs/wiki/Bundler-Source-Map-Support
