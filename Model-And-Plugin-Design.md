@@ -404,16 +404,19 @@ public class JsBundlerPlugin implements BundlerPlugin {
   * <code>JsDocCommandPlugin</code>
   * <code>PackageDepsCommandPlugin</code>
   * <code>J2eeifyCommandPlugin</code>
-* File/Resource Bundlers:
-  * <code>JsBundlerPlugin</code>
+* Bundlers (all bundlers also implement `TagHandlerPlugin` and `ServletPlugin`):
+  * <code>CompositeJsBundlerPlugin</code>
+  * <code>NodeJsBundlerPlugin</code>
+  * <code>CaplinJsBundlerPlugin</code>
+  * <code>CompositeCssBundlerPlugin</code>
+  * <code>CssBundlerPlugin</code>
   * <code>XmlBundlerPlugin</code>
   * <code>HtmlBundlerPlugin</code>
-  * <code>CssBundlerPlugin</code>
-  * <code>CssResourceBundlerPlugin</code>
   * <code>I18nBundlerPlugin</code>
   * <code>ThirdPartyResourceBundlerPlugin</code>
-* FileFilters:
-  * <code>BundlerTagFilterPlugin</code>
+* Minifiers:
+  * <code>SimpleConcatPlugin</code>
+  * <code>ClosurePlugin</code>
 * Tests:
   * <code>JsTestDriverTestPlugin</code>
   * <code>WebDriverTestPlugin</code>
@@ -422,8 +425,8 @@ public class JsBundlerPlugin implements BundlerPlugin {
 
 * Commands:
   * <code>ResetDbCommandPlugin</code>
-* File Filters:
-  * <code>JNDIFilterPlugin</code>
+* File Transforms:
+  * <code>JNDIFileTransformPlugin</code>
 * Model Observers:
   * <code>ResetDbModelObserverPlugin</code>
 
@@ -432,11 +435,19 @@ public class JsBundlerPlugin implements BundlerPlugin {
 
 Although we're not creating these now, we need to ensure our interfaces will be able to support these plugins so that we or other developers can create them at a later date:
 
-* Resource Bundlers:
-  * <code>JsonBundlerPlugin</code>
-* File Bundlers:
-  * <code>TypeScriptFilterPlugin</code>
-  * <code>LessCssFiPlugin</code>
+* Commands:
+  * <code>ExportToHerokuCommandPlugin</code> (deploy apps to the cloud)
+  * <code>ImportFromGitCommandPlugin</code> (import apps shared on git)
+  * <code>CopyThemeCommandPlugin</code> (create a new theme based on an old one)
+* Tag Handlers:
+  * <code>ImageTagPlugin</code> (allow images to be used outside of CSS pages)
+* Bundlers:
+  * <code>JsonBundlerPlugin</code> (allow JSON config to be bundled)
+  * <code>TypeScriptBundlerPlugin</code>
+  * <code>CoffeeScriptBundlerPlugin</code>
+  * <code>LessCssBundlerPlugin</code>
 * File Transforms:
-  * <code>TryInProductionFilterPlugin</code>
-  * <code>JsHintFilterPlugin</code>
+  * <code>JsHintFileTransformPlugin</code>  (add `console.warning()` lines for any JsHint feedback)
+  * <code>TryInProductionFilterPlugin</code> (allow `try/catch` to be used in production, but not dev)
+* Minifiers:
+  * <code>UglifyJsPlugin</code> (multi-level sourcemap support)
