@@ -1,14 +1,14 @@
 The composite js-bundler supports a tag like this:
 
-	<%js.bundle%>
+	<@js.bundle@>
 
 which is actually just another way of saying:
 
-	<%js.bundle dev="separate" prod="combined"%>
+	<@js.bundle dev-minifier="none" prod-minifier="combined"@>
 
 Alternatively, if you want minfication in prod, you might choose to say something like this:
 
-	<%js.bundle prod="closure-simple"%>
+	<@js.bundle prod-minifier="closure-simple"@>
 
 This is made possible, by the minifier plugin interface:
 
