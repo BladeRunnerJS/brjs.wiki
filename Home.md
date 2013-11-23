@@ -1,6 +1,6 @@
 The BladeRunnerJS (BRJS) Wiki contains information about BRJS core development and **design discussion**. Some of this information may transition to refined documentation over time.
 
-* [Developer Setup](BRJS-Developer-Setup)
+* [Developer Setup](https://github.com/BladeRunnerJS/brjs/wiki/BRJS-Developer-Setup)
 * [How we use Github & git](https://github.com/BladeRunnerJS/brjs/wiki/How-do-we-use-GitHub-and-Git%3F)
 * [Full page list](wiki/_pages)
 
