@@ -61,3 +61,4 @@
 ## More Useful Stuff
 - Online book - definately worth a read: [http://git-scm.com/book/en/](http://git-scm.com/book/en/)
 - Git Cheat Sheet: [http://byte.kde.org/~zrusin/git/git-cheat-sheet.svg](http://byte.kde.org/~zrusin/git/git-cheat-sheet.svg)
+- Git for ages 4 and up: [https://www.youtube.com/watch?v=1ffBJ4sVUb4](https://www.youtube.com/watch?v=1ffBJ4sVUb4)
