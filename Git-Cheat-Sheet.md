@@ -50,6 +50,8 @@
   - Its best to keep GitHub as ‘origin’
 - View the branches, including remote ones
   - `git branch -a`
+- Remove all untracked files (files created and not in source control)
+  - git clean -d -f
 - View a log of commits
   - `git log`
 - The number one command
