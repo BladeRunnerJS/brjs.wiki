@@ -1,8 +1,6 @@
 # Overview
 In addition to supporting Node style JS, BRJS will also be continuing to support the 'namespaced-style' bundling behavior used by [Caplin Trader 3 / BladeRunner].(http://www.caplin.com/developer/component/bladerunner/features-and-concepts/bladerunner-about-bundlers)
  
-BRJS works based on a [Model and Plugin design](https://github.com/BladeRunnerJS/brjs/wiki/Model-And-Plugin-Design)
- 
 ## Bundling 'node' level concerns
 * Aspect
 * Bladeset
