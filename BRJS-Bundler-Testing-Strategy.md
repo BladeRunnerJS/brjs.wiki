@@ -87,26 +87,32 @@ libs/
 |   |   |   | - Class3.js
 </pre>
 
-**jquery** is a `BRJS thirdparty library`
+**jquery** is a `BRJS thirdparty library` 
+
 Source modules: 
 * jquery (jquery.js & stuff.js)
+
 Asset locations: 
 * libs/jquery
 
 **emitr** is a `NodeJS library`
-Source modules: 
+
+Source modules:
 * emitr (emitr1.js & emitr2.js)
 * emitr/emitr1
 * emitr/emitr1 
 * emitr/emitr3
-Asset locations: 
+
+Asset locations:
 * libs/emitr
 
-**br** is a `BRJS comformant library`
+**br** is a `BRJS comformant library` 
+
 Source modules: 
 * br/Class1 
 * br/Class2 
 * br/pkg/Class3
+
 Asset locations: 
 * libs/br/resources
 * libs/br/src
