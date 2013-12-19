@@ -47,7 +47,7 @@ A down-side to this approach is that it will cause the `instanceof` operator to 
 
 	boolean <P extends Plugin> instanceOf(Class<P> classRef)
 
-Another potential down-side to this approach would be if it caused a flurry of plugin initialization as plug-ins sought to find other plug-ins they were interested in, regardless of the fact most of these will not have been put to use. Again, dead-lock would quickly ensue. To overcome this, we can define a set of identifier methods that don't cause object initialization, and which can be safely invoked before `setBRJS()` has been invoked. These probably include the following methods:
+Another potential down-side to this approach would be if it caused a flurry of plugin initialization as plug-ins sought to find other plug-ins they were interested in, regardless of the fact most of these will not have been put to use. Again, dead-lock would quickly ensue. To overcome this, we can define a set of _identifier_ methods that don't cause object initialization, and which can be safely invoked before `setBRJS()` has been invoked. These probably include the following methods:
 
 * `Plugin.instanceOf(Class<P> classRef)`
 * `CommandPlugin.getCommandName()`
