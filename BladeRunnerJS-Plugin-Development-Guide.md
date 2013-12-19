@@ -1,5 +1,3 @@
-# BladeRunnerJS Plugin Development Guide
-
 BladeRunnerJS supports the following plug-in interfaces:
 
 * `CommandPlugin`
