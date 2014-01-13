@@ -1,28 +1,35 @@
 BladeRunnerJS supports the following plug-in interfaces:
 
-* `CommandPlugin`
-* `ContentPlugin`
-* `BundlerContentPlugin`
-* `TagHandlerPlugin`
-* `BundlerTagHandlerPlugin`
-* `AssetPlugin`
-* `MinifierPlugin`
-* `BundleFilterPlugin` (_not yet available_)
-* `TestPlugin` (_not yet available_)
 * `ModelObserverPlugin`
+* `CommandPlugin`
+* `ContentPlugin` & `BundlerContentPlugin`
+* `TagHandlerPlugin` & `BundlerTagHandlerPlugin`
+* `AssetPlugin` & `AssetLocationPlugin`
+* `MinifierPlugin`
+* `TestPlugin` (_not yet available_)
+* `BundleFilterPlugin` (_not yet available_)
 
 ## Browser Plug-in Lifecycle
 
 [DIAGRAM]
 
+## Bundler Plug-in Relationships
+
+* The `AssetLocationPlugin` recognizes JavaScript locations by virtue of there being either a manifest-file or a recognizer-file.
+* The `AssetPlugin` will only 'recognize' js source files within supported asset locations (using `getJsStyle()`), so is dependent on an `AssetLocationPlugin`.
+* The `BundlerContentPlugin` will only serve assets it recognizes (unless it's a composite), so we need a corresponding `AssetPlugin`.
+* The `BundlerTagHandlerPlugin` plug-in will only generate requests for `BundlerContentPlugin` instances it's associated with (unless it's a composite).
+
+
 ## Target Plug-ins for 1.0
 
-Here are some of the more interesting plug-ins will be available with the 1.0 release:
+Here are some of the more interesting plug-ins that will be available with the 1.0 release:
 
-* Node.js style class support (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
-* Namespaced style class support (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
-* Node.js style library support (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
-* Arbitrary third-party library support (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
+* BladeRunnerJS Thirdparty Library Support (`AssetLocationPlugin`, `AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* Node.js Thirdparty Library Support (`AssetLocationPlugin`, `AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* BladeRunnerJS Conformant Library Support (`AssetLocationPlugin` -- class support is dependent on other plug-in)
+* Node.js style class support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* Namespaced style class support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
 * Closure Compiler minification with single-level source map support (`MinifierPlugin`)
 * HTML template bundling (`BundlerContentPlugin` & `AssetPlugin`)
 * XML config bundling (`BundlerContentPlugin` & `AssetPlugin`)
@@ -39,12 +46,12 @@ Here are some of the more interesting plug-ins will be available with the 1.0 re
 
 These are plug-ins we're not planning to write for 1.0, but which we believe our plug-in interfaces are capable of supporting, and for which we'd love to see contributions:
 
-* Bower style library support (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
+* EcmaScript6 support so we can write standards based code now (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin` -- depends on the BRJS conformant library plug-in)
+* TypeScript for strongly typed JavaScript, including sourcemap support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin` -- depends on the BRJS conformant library plug-in)
+* Bower style library support (`AssetLocationPlugin`, `AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
 * Bower package management support (`CommandPlugin`)
 * JsHint to provide JavaScript linting support (`BundleFilterPlugin`)
-* EcmaScript6 support so we can write standards based code now (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
-* TypeScript for strongly typed JavaScript, including sourcemap support (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
-* LessCSS to allow leaner style-sheets (`BundlerTagHandlerPlugin`, `BundlerContentPlugin` & `AssetPlugin`)
+* LessCSS to allow leaner style-sheets (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
 * UglifyJS version 2 minification, with multi-level source map support (`MinifierPlugin`)
 * Karma test runner for reliable browser based testing (`TestPlugin`)
 * Node.js test runner for reliable non-browser based testing (`TestPlugin`)
