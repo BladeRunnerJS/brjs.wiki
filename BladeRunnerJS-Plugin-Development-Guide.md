@@ -13,7 +13,17 @@ BladeRunnerJS supports the following plug-in interfaces:
 
 [DIAGRAM]
 
+## Accessing Plug-ins Via The Model
+
+Plug-ins can be accessed directly via `BRJS.plugins()`, or indirectly using one of the many methods that makes use of plug-ins under the convers, for example:
+
+* `BRJS.runCommand(String... args)`
+* `BundlableNode.getSourceModule(String requirePath)`
+* `BundlableNode.getBundleSet()`
+
 ## Bundler Plug-in Relationships
+
+Often you will write plug-ins that implement only a single plug-in interface, but bundler plug-ins often involve a number of plug-ins, due to the following inter-dependencies that they have:
 
 * The `AssetLocationPlugin` recognizes JavaScript locations by virtue of there being either a manifest-file or a recognizer-file.
 * The `AssetPlugin` will only 'recognize' js source files within supported asset locations (using `getJsStyle()`), so is dependent on an `AssetLocationPlugin`.
