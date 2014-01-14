@@ -98,9 +98,40 @@ They have the following interface:
 
 Tag-handler plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle sets, are defined below.
 
-## Understanding Bundle-Sets
+## AssetPlugin & AssetLocationPlugin
 
-Todo...
+Asset location plug-ins and asset plug-ins are used to build the `BundleSet` that is used by `ContentPlugin`, `BundlerContentPlugin`, `TagHandlerPlugin` & `BundlerTagHandlerPlugin` instances. Put simply, a bundle-set is the set of all assets that should be sent to the browser for a given request; whether they will all be sent depends on the logical tags that have been used in the index page.
+
+However, before we can understand bundle-sets fully, we need some definitions:
+
+* **Asset container**: a deep directory structure containing assets, linked assets and source modules -- examples include libraries, aspects, bladesets and blades.
+* **Asset location**: an asset container partitioning mechanism that ensures that only the assets within an asset location are bundled when a source module within the same asset location is required.
+* **Asset**: A file on disk that will be bundled if a source module in the same location has been required; it's also possible that assets correspond to multiple files on disk, or no files at all.
+* **Linked Asset**: A bundlable asset that can also contain references to other source modules that should be bundled if this asset is going to be bundled.
+* **Source module**: A JavaScript linked-asset that is addressable via a unique require path. Source modules can also contain order dependent dependencies that must appear before the dependent source module itself, in addition to the plain dependencies possible with regular linked-assets.
+
+Bundle-sets are built using the following process:
+
+* Requests received by the server are analysed to determine the bundlable-node the request is being targetted at.
+* The list of asset-containers that should be scanned for the given bundlable-node is determined.
+* With the help of the various `AssetLocationPlugin` instances available, a list of asset-locations is determined for each asset-container.
+* With the help of the various `AssetPlugin` instances available, a list of assets is determined for each asset-location.
+
+## BundlerContentPlugin & BundlerTagHandlerPlugin
+
+`BundlerContentPlugin` & `BundlerTagHandlerPlugin` are specializations of `ContentPlugin` & `TagHandlerPlugin` that are destined for use returning bundle content, based on the contents of the given `BundleSet`. Ultimately, these specialiazations exist since they make it possible to create composite bundler content and tag-handler plug-ins that collate the output of all plug-ins of a similar type.
+
+Both plug-in interfaces merely add a `getMimeType()` method to the interfaces they extend, and are defined as:
+
+	public interface BundlerTagHandlerPlugin extends TagHandlerPlugin {
+		String getMimeType();
+	}
+
+and:
+
+	public interface BundlerContentPlugin extends ContentPlugin {
+		String getMimeType();
+	}
 
 ## Accessing Plug-ins Via The Model
 
