@@ -2,12 +2,105 @@ BladeRunnerJS supports the following plug-in interfaces:
 
 * `ModelObserverPlugin` (observe events on the model)
 * `CommandPlugin` (run commands through 'brjs')
-* `ContentPlugin` & `BundlerContentPlugin` (serve browser requests)
-* `TagHandlerPlugin` & `BundlerTagHandlerPlugin` (replace logical page tags)
-* `AssetPlugin` (support new asset file types, e.g. Node.js classes)
-* `AssetLocationPlugin` (support new asset directory structures, e.g. Node.js directory structure)
 * `MinifierPlugin` (source-map friendly minifier support)
 * `TestPlugin` (support new test runners -- _not yet available_)
+* `ContentPlugin` & `BundlerContentPlugin` (serve browser requests)
+* `TagHandlerPlugin` & `BundlerTagHandlerPlugin` (replace logical page tags)
+* `AssetLocationPlugin` (support new asset directory structures, e.g. Node.js directory structure)
+* `AssetPlugin` (support new asset file types, e.g. Node.js classes)
+
+All plug-ins extend `Plugin`, which has the following interface:
+
+	public interface Plugin {
+		public void setBRJS(BRJS brjs);
+		boolean instanceOf(Class<? extends Plugin> otherPluginCLass);
+		Class<?> getPluginClass();
+	}
+
+The `setBRJS()` method is used to provide access to the model for all plug-ins. The need for the `instanceOf()` and `getPluginClass()` methods is explained later in the _Circular Dependencies_ section.
+
+## ModelObserverPlugin
+
+Model observer plug-ins listen to the model using the `AbstractNode.addObserver(EventObserver observer)` method. Any node within the model can be observed, including `BRJS` itself if all events need to be observed. They have the following interface:
+
+	public interface ModelObserverPlugin extends Plugin {
+	}
+
+## CommandPlugin
+
+The main advantage to creating a command plug-in rather than providing an external command or script is that command plug-ins get access to the BladeRunnerJS model. They have the following interface:
+
+	public interface CommandPlugin extends Plugin {
+		String getCommandName();
+		String getCommandDescription();
+		String getCommandUsage();
+		String getCommandHelp();
+		void doCommand(String[] args) throws CommandArgumentsException, CommandOperationException;
+	}
+
+Command plug-ins can either implement `CommandPlugin` themselves, or extend `ArgsParsingCommandPlugin`, if they'd like to use the same library BladeRunnerJS uses internally for all command line argument parsing.
+
+## MinifierPlugin
+
+Minifier plug-ins allow alternate minifier implementations to be made available for JavaScript & CSS minification.
+
+Minifier plug-ins may or may not choose to support source-maps, with the following levels of support being possible:
+
+* **No source-map support**: Minifiers do not themselves support source-maps, and do not interfere with instances of `BundlerContentPlugin` that are capable of generating source-maps.
+* **Single-level source-map support**: Minifiers support source-map generation for the minified content they generate, but neither preserve nor interfere with source-maps that can be generated from instances of `BundlerContentPlugin` that are capable of generating source-maps.
+* **Multi-level source-map support** Minifiers support source-map generation for the minified content while preserving any source-maps generated from instances of `BundlerContentPlugin` that are capable of generating source-maps.
+
+They have the following interface:
+
+	public interface MinifierPlugin extends Plugin {
+		List<String> getSettingNames();
+		void minify(String settingName, List<InputSource> inputSources, Writer writer) throws IOException;
+		void generateSourceMap(String minifierLevel, List<InputSource> inputSources, Writer writer) throws IOException;
+	}
+
+## TestPlugin
+
+To Be Defined...
+
+## ContentPlugin
+
+Content plug-ins allow generated content to be returned by the application server in response to requests from the web browser. Where content plug-ins differ from similar mechanisms employed on most other application servers is that they are required to support flat-file export, and so must therefore have the following properties:
+
+* **Determinism:** The same response must always be returned given the same request and the same set of files on disk.
+* **Discoverability:** The complete list of valid content paths must be provided by content plug-ins on demand using `getValidDevContentPaths()` & `getValidProdContentPaths()`, such that any requests from the browser that are not included in this list are considered to be an error.
+
+They have the following interface:
+
+	public interface ContentPlugin extends Plugin {
+		String getRequestPrefix();
+		ContentPathParser getContentPathParser();
+		void writeContent(ParsedContentPath contentPath, BundleSet bundleSet, OutputStream os) throws BundlerProcessingException;
+		List<String> getValidDevContentPaths(BundleSet bundleSet, String locale) throws BundlerProcessingException;
+		List<String> getValidProdContentPaths(BundleSet bundleSet, String locale) throws BundlerProcessingException;
+	}
+
+Content plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle sets, are defined below.
+
+## TagHandlerPlugin
+
+Tag handler plug-ins allow BladeRunnerJS tags within index pages (e.g. <code>&lt;@bundle.js/@&gt;</code>) to be replaced with arbitrary content.
+
+Tag handlers are often used to cause the browser to make requests to a `ContentPlugin`, using the
+ `ContentPlugin.getContentPathParser()` and `ContentPathParser.createRequest()` methods to help generate valid content paths. Similar to `ContentPlugin` instances, tag-handler plug-ins should be deterministic, in that they generate the same content each time they are run.
+
+They have the following interface:
+
+	public interface TagHandlerPlugin extends Plugin {
+		String getTagName();
+		void writeDevTagContent(Map<String, String> tagAttributes, BundleSet bundleSet, String locale, Writer writer) throws IOException;
+		void writeProdTagContent(Map<String, String> tagAttributes, BundleSet bundleSet, String locale, Writer writer) throws IOException;
+	}
+
+Tag-handler plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle sets, are defined below.
+
+## Understanding Bundle-Sets
+
+Todo...
 
 ## Accessing Plug-ins Via The Model
 
