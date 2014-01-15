@@ -173,7 +173,11 @@ Here are some of the more interesting plug-ins that will be available with the 1
 
 ## Bundler Plug-in Relationships
 
-You may have noticed that some of the plug-in types are often grouped together. Often you will write plug-ins that implement only a single plug-in interface, but bundler plug-ins often involve a number of plug-ins, due to the following inter-dependencies that they have:
+Unlike other plug-ins where you will normally implement just a single interface, bundlers are implemented by creating all, or a subset, of the following four plug-in types:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`AssetLocationPlugin` + `AssetPlugin` + `ContentPlugin` + `TagHandlerPlugin`
+
+These plug-ins work together in the following way when bundling JavaScript for example:
 
 * The `AssetLocationPlugin` recognizes JavaScript locations by virtue of there being either a manifest-file or a recognizer-file.
 * The `AssetPlugin` will only 'recognize' js source files within supported asset locations (using `getJsStyle()`), so is dependent on an `AssetLocationPlugin`.
