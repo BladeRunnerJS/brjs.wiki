@@ -38,7 +38,7 @@ The main advantage to creating a command plug-in rather than providing an extern
 		void doCommand(String[] args) throws CommandArgumentsException, CommandOperationException;
 	}
 
-Command plug-ins can either implement `CommandPlugin` themselves, or extend `ArgsParsingCommandPlugin`, if they'd like to use the same library BladeRunnerJS uses internally for all command line argument parsing.
+Command plug-ins can either implement `CommandPlugin` themselves, or extend `ArgsParsingCommandPlugin`, if they'd like to use the same library BladeRunnerJS uses internally for all command-line argument parsing.
 
 ## MinifierPlugin
 
@@ -79,14 +79,14 @@ They have the following interface:
 		List<String> getValidProdContentPaths(BundleSet bundleSet, String locale) throws BundlerProcessingException;
 	}
 
-Content plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle sets, are defined below.
+Content plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle-sets, are defined below.
 
 ## TagHandlerPlugin
 
 Tag handler plug-ins allow BladeRunnerJS tags within index pages (e.g. <code>&lt;@bundle.js/@&gt;</code>) to be replaced with arbitrary content.
 
 Tag handlers are often used to cause the browser to make requests to a `ContentPlugin`, using the
- `ContentPlugin.getContentPathParser()` and `ContentPathParser.createRequest()` methods to help generate valid content paths. Similar to `ContentPlugin` instances, tag-handler plug-ins should be deterministic, in that they generate the same content each time they are run.
+ `ContentPlugin.getContentPathParser()` and `ContentPathParser.createRequest()` methods to help generate valid content paths. Similar to `ContentPlugin` instances, tag-handler plug-ins should be _deterministic_, in that they generate the same content each time they are run.
 
 They have the following interface:
 
@@ -96,30 +96,44 @@ They have the following interface:
 		void writeProdTagContent(Map<String, String> tagAttributes, BundleSet bundleSet, String locale, Writer writer) throws IOException;
 	}
 
-Tag-handler plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle sets, are defined below.
+Tag-handler plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle-sets, are defined below.
 
-## AssetPlugin & AssetLocationPlugin
+## AssetLocationPlugin & AssetPlugin
 
 Asset location plug-ins and asset plug-ins are used to build the `BundleSet` that is used by `ContentPlugin`, `BundlerContentPlugin`, `TagHandlerPlugin` & `BundlerTagHandlerPlugin` instances. Put simply, a bundle-set is the set of all assets that should be sent to the browser for a given request; whether they will all be sent depends on the logical tags that have been used in the index page.
 
 However, before we can understand bundle-sets fully, we need some definitions:
 
 * **Asset container**: a deep directory structure containing assets, linked assets and source modules -- examples include libraries, aspects, bladesets and blades.
-* **Asset location**: an asset container partitioning mechanism that ensures that only the assets within an asset location are bundled when a source module within the same asset location is required.
+* **Asset location**: an asset container partitioning mechanism that ensures that only the assets within an asset location, and not the entire set of assets within the asset container, are bundled when a source module within the same asset location is required.
 * **Asset**: A file on disk that will be bundled if a source module in the same location has been required; it's also possible that assets correspond to multiple files on disk, or no files at all.
-* **Linked Asset**: A bundlable asset that can also contain references to other source modules that should be bundled if this asset is going to be bundled.
+* **Linked Asset**: A bundlable asset that can also contain references to other source modules that should be bundled if this asset is also to be bundled.
 * **Source module**: A JavaScript linked-asset that is addressable via a unique require path. Source modules can also contain order dependent dependencies that must appear before the dependent source module itself, in addition to the plain dependencies possible with regular linked-assets.
 
 Bundle-sets are built using the following process:
 
-* Requests received by the server are analysed to determine the bundlable-node the request is being targetted at.
-* The list of asset-containers that should be scanned for the given bundlable-node is determined.
-* With the help of the various `AssetLocationPlugin` instances available, a list of asset-locations is determined for each asset-container.
-* With the help of the various `AssetPlugin` instances available, a list of assets is determined for each asset-location.
+1. Requests received by the server are analysed to determine the bundlable-node the request is being targetted at.
+2. The list of asset-containers that should be scanned for the given bundlable-node is determined.
+3. With the help of the various `AssetLocationPlugin` instances available, a list of asset-locations is determined for each asset-container.
+4. With the help of the various `AssetPlugin` instances available, a list of assets is determined for each asset-location.
+
+They have the following interfaces:
+
+	public interface AssetLocationPlugin extends Plugin {
+		List<AssetLocation> getAssetLocations(AssetContainer assetContainer);
+	}
+
+and:
+
+	public interface AssetPlugin extends Plugin {
+		List<SourceModule> getSourceModules(AssetLocation assetLocation);
+		List<LinkedAsset> getLinkedAssets(AssetLocation assetLocation);
+		List<Asset> getAssets(AssetLocation assetLocation);
+	}
 
 ## BundlerContentPlugin & BundlerTagHandlerPlugin
 
-`BundlerContentPlugin` & `BundlerTagHandlerPlugin` are specializations of `ContentPlugin` & `TagHandlerPlugin` that are destined for use returning bundle content, based on the contents of the given `BundleSet`. Ultimately, these specialiazations exist since they make it possible to create composite bundler content and tag-handler plug-ins that collate the output of all plug-ins of a similar type.
+`BundlerContentPlugin` & `BundlerTagHandlerPlugin` are specializations of `ContentPlugin` & `TagHandlerPlugin` available for plug-ins whose job it is to return bundle content, based on the contents of a given `BundleSet`. Ultimately, these specializations exist since they make it possible to create composite content and tag-handler plug-ins that collate the output of all plug-ins of a similar type, determined by invoking `getMimeType()`.
 
 Both plug-in interfaces merely add a `getMimeType()` method to the interfaces they extend, and are defined as:
 
@@ -135,7 +149,7 @@ and:
 
 ## Accessing Plug-ins Via The Model
 
-Plug-ins can be accessed directly via `BRJS.plugins()`, or indirectly using one of the many methods that makes use of plug-ins under the convers, for example:
+Plug-ins can be accessed directly via `BRJS.plugins()`, or indirectly using one of the many methods that makes use of plug-ins under the covers, for example:
 
 * `BRJS.runCommand(String... args)`
 * `BundlableNode.getSourceModule(String requirePath)`
@@ -143,7 +157,7 @@ Plug-ins can be accessed directly via `BRJS.plugins()`, or indirectly using one 
 
 ## Target Plug-ins for 1.0
 
-Here are some of the more interesting plug-ins that will be available with the 1.0 release:
+Here are some of the more interesting plug-ins that will be available with the 1.0 release, with the plug-in interfaces they need to implement indicated:
 
 * In-built Jetty web server (`CommandPlugin`)
 * Flat-file export support (`CommandPlugin`)
@@ -189,7 +203,9 @@ These are plug-ins we're not planning to write for 1.0, but which we believe our
 * Karma test runner for reliable browser based testing (`TestPlugin`)
 * Node.js test runner for reliable non-browser based testing (`TestPlugin`)
 * App-Cache support as an alternative to HTTP caching (`TagHandlerPlugin` & `ContentPlugin`)
-* Heroku deployment support (`CommandPlugin`)
+* Live-editing support from within Chrome (`BundlerTagHandlerPlugin` & `ContentPlugin`)
+* Live-reload support to aid mobile development on multiple devices (`BundlerTagHandlerPlugin`  & `ContentPlugin`)
+* Heroku/etc deployment support (`CommandPlugin`)
 
 We'll provide quick responsive support for anybody attempting to write any of these plug-ins that runs into problems in the core code base.
 
