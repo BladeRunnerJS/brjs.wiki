@@ -17,7 +17,7 @@ All plug-ins extend `Plugin`, which has the following interface:
 		Class<?> getPluginClass();
 	}
 
-The `setBRJS()` method is used to provide access to the model for all plug-ins. The need for the `instanceOf()` and `getPluginClass()` methods is explained later in the _Circular Dependencies_ section.
+The `setBRJS()` method is used to provide access to the model for all plug-ins. The need for the `instanceOf()` and `getPluginClass()` methods is explained later in the _Circular Dependencies_ section, but it's important to note that developers shouldn't be implementing these methods themselves, and should instead extend one of `AbstractModelObserverPlugin`, `AbstractCommandPlugin`, `AbstractMinifierPlugin`, `AbstractTestPlugin`, `AbstractContentPlugin`, `AbstractBundlerContentPlugin`, `AbstractTagHandlerPlugin`, `AbstractBundlerTagHandlerPlugin`, `AbstractAssetLocationPlugin` or `AbstractAssetPlugin` rather than attempting to implement the full interfaces themselves.
 
 ## ModelObserverPlugin
 
