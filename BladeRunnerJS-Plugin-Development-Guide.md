@@ -4,8 +4,8 @@ BladeRunnerJS supports the following plug-in interfaces:
 * `CommandPlugin` (run commands through 'brjs')
 * `MinifierPlugin` (source-map friendly minifier support)
 * `TestPlugin` (support new test runners -- _not yet available_)
-* `ContentPlugin` & `BundlerContentPlugin` (serve browser requests)
-* `TagHandlerPlugin` & `BundlerTagHandlerPlugin` (replace logical page tags)
+* `ContentPlugin` (serve browser requests)
+* `TagHandlerPlugin` (replace logical page tags)
 * `AssetLocationPlugin` (support new asset directory structures, e.g. Node.js directory structure)
 * `AssetPlugin` (support new asset file types, e.g. Node.js classes)
 
@@ -17,7 +17,7 @@ All plug-ins extend `Plugin`, which has the following interface:
 		Class<?> getPluginClass();
 	}
 
-The `setBRJS()` method is used to provide access to the model for all plug-ins. The need for the `instanceOf()` and `getPluginClass()` methods is explained later in the _Circular Dependencies_ section, but it's important to note that developers shouldn't be implementing these methods themselves, and should instead extend one of `AbstractModelObserverPlugin`, `AbstractCommandPlugin`, `AbstractMinifierPlugin`, `AbstractTestPlugin`, `AbstractContentPlugin`, `AbstractBundlerContentPlugin`, `AbstractTagHandlerPlugin`, `AbstractBundlerTagHandlerPlugin`, `AbstractAssetLocationPlugin` or `AbstractAssetPlugin` rather than attempting to implement the full interfaces themselves.
+The `setBRJS()` method is used to provide access to the model for all plug-ins. The need for the `instanceOf()` and `getPluginClass()` methods is explained later in the _Circular Dependencies_ section, but it's important to note that developers shouldn't be implementing these methods themselves, and should instead extend one of `AbstractModelObserverPlugin`, `AbstractCommandPlugin`, `AbstractMinifierPlugin`, `AbstractTestPlugin`, `AbstractContentPlugin`, `AbstractTagHandlerPlugin`, `AbstractAssetLocationPlugin` or `AbstractAssetPlugin` rather than attempting to implement the full interfaces themselves.
 
 ## ModelObserverPlugin
 
@@ -46,9 +46,9 @@ Minifier plug-ins allow alternate minifier implementations to be made available 
 
 Minifier plug-ins may or may not choose to support source-maps, with the following levels of support being possible:
 
-* **No source-map support**: Minifiers do not themselves support source-maps, and do not interfere with instances of `BundlerContentPlugin` that are capable of generating source-maps.
-* **Single-level source-map support**: Minifiers support source-map generation for the minified content they generate, but neither preserve nor interfere with source-maps that can be generated from instances of `BundlerContentPlugin` that are capable of generating source-maps.
-* **Multi-level source-map support** Minifiers support source-map generation for the minified content while preserving any source-maps generated from instances of `BundlerContentPlugin` that are capable of generating source-maps.
+* **No source-map support**: Minifiers do not themselves support source-maps, and do not interfere with instances of `ContentPlugin` that are capable of generating source-maps.
+* **Single-level source-map support**: Minifiers support source-map generation for the minified content they generate, but neither preserve nor interfere with source-maps that can be generated from instances of `ContentPlugin` that are capable of generating source-maps.
+* **Multi-level source-map support** Minifiers support source-map generation for the minified content while preserving any source-maps generated from instances of `ContentPlugin` that are capable of generating source-maps.
 
 They have the following interface:
 
@@ -73,6 +73,7 @@ They have the following interface:
 
 	public interface ContentPlugin extends Plugin {
 		String getRequestPrefix();
+		String getGroupName();
 		ContentPathParser getContentPathParser();
 		void writeContent(ParsedContentPath contentPath, BundleSet bundleSet, OutputStream os) throws BundlerProcessingException;
 		List<String> getValidDevContentPaths(BundleSet bundleSet, String locale) throws BundlerProcessingException;
@@ -92,15 +93,21 @@ They have the following interface:
 
 	public interface TagHandlerPlugin extends Plugin {
 		String getTagName();
+		String getGroupName();
 		void writeDevTagContent(Map<String, String> tagAttributes, BundleSet bundleSet, String locale, Writer writer) throws IOException;
 		void writeProdTagContent(Map<String, String> tagAttributes, BundleSet bundleSet, String locale, Writer writer) throws IOException;
 	}
 
 Tag-handler plug-ins are provided a `BundleSet` object that may or may not be of use to them. Bundle-sets, are defined below.
 
+## Composite Content & Tag-Handler Plugins
+
+The `ContentPlugin` and `TagHandlerPlugin` both have a `getGroupName()` method that allows related plug-ins to be grouped together using composition. This mechanism make it possible for a single logical tag to be used to include all assets of a particular type, or for a single browser request to cause all assets to be downloaded. The built-in BRJS bundler plug-ins use Mime-Types as their grouping keys, but user plug-ins are free to make use of any other grouping keys too.
+
+
 ## AssetLocationPlugin & AssetPlugin
 
-Asset location plug-ins and asset plug-ins are used to build the `BundleSet` that is used by `ContentPlugin`, `BundlerContentPlugin`, `TagHandlerPlugin` & `BundlerTagHandlerPlugin` instances. Put simply, a bundle-set is the set of all assets that should be sent to the browser for a given request; whether they will all be sent depends on the logical tags that have been used in the index page.
+Asset location plug-ins and asset plug-ins are used to build the `BundleSet` that is used by `ContentPlugin` & `TagHandlerPlugin` instances. Put simply, a bundle-set is the set of all assets that should be sent to the browser for a given request; whether they will all be sent depends on the logical tags that have been used in the index page.
 
 However, before we can understand bundle-sets fully, we need some definitions:
 
@@ -131,22 +138,6 @@ and:
 		List<Asset> getAssets(AssetLocation assetLocation);
 	}
 
-## BundlerContentPlugin & BundlerTagHandlerPlugin
-
-`BundlerContentPlugin` & `BundlerTagHandlerPlugin` are specializations of `ContentPlugin` & `TagHandlerPlugin` available for plug-ins whose job it is to return bundle content, based on the contents of a given `BundleSet`. Ultimately, these specializations exist since they make it possible to create composite content and tag-handler plug-ins that collate the output of all plug-ins of a similar type, determined by invoking `getMimeType()`.
-
-Both plug-in interfaces merely add a `getMimeType()` method to the interfaces they extend, and are defined as:
-
-	public interface BundlerTagHandlerPlugin extends TagHandlerPlugin {
-		String getMimeType();
-	}
-
-and:
-
-	public interface BundlerContentPlugin extends ContentPlugin {
-		String getMimeType();
-	}
-
 ## Accessing Plug-ins Via The Model
 
 Plug-ins can be accessed directly via `BRJS.plugins()`, or indirectly using one of the many methods that makes use of plug-ins under the covers, for example:
@@ -163,17 +154,17 @@ Here are some of the more interesting plug-ins that will be available with the 1
 * Flat-file export support (`CommandPlugin`)
 * WAR export support (`CommandPlugin`)
 * Templated project and blade creation (`CommandPlugin`)
-* BladeRunnerJS Thirdparty Library Support (`AssetLocationPlugin`, `AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
-* Node.js Thirdparty Library Support (`AssetLocationPlugin`, `AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* BladeRunnerJS Thirdparty Library Support (`AssetLocationPlugin`, `AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
+* Node.js Thirdparty Library Support (`AssetLocationPlugin`, `AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
 * BladeRunnerJS Conformant Library Support (`AssetLocationPlugin` -- class & asset support is dependent on other plug-ins)
-* Node.js style class support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
-* Namespaced style class support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
-* CSS bundling (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
-* HTML template bundling (`AssetPlugin` & `BundlerContentPlugin`)
-* XML config bundling (`AssetPlugin` & `BundlerContentPlugin`)
-* I18N internatiionalization support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
-* Composite Javascript Bundling (`BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
-* Composite CSS Bundling (`BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* Node.js style class support (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
+* Namespaced style class support (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
+* CSS bundling (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
+* HTML template bundling (`AssetPlugin` & `ContentPlugin`)
+* XML config bundling (`AssetPlugin` & `ContentPlugin`)
+* I18N internatiionalization support (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
+* Composite Javascript Bundling (`ContentPlugin` & `TagHandlerPlugin`)
+* Composite CSS Bundling (`ContentPlugin` & `TagHandlerPlugin`)
 * Fast concatenating minification (`MinifierPlugin`)
 * Closure Compiler minification with single-level source map support (`MinifierPlugin`)
 * Aliasing IoC mechanism (`ContentPlugin` & `AssetPlugin`)
@@ -186,25 +177,25 @@ You may have noticed that some of the plug-in types are often grouped together. 
 
 * The `AssetLocationPlugin` recognizes JavaScript locations by virtue of there being either a manifest-file or a recognizer-file.
 * The `AssetPlugin` will only 'recognize' js source files within supported asset locations (using `getJsStyle()`), so is dependent on an `AssetLocationPlugin`.
-* The `BundlerContentPlugin` will only serve assets it recognizes (unless it's a composite), so we need a corresponding `AssetPlugin`.
-* The `BundlerTagHandlerPlugin` plug-in will only generate requests for `BundlerContentPlugin` instances it's associated with (unless it's a composite).
+* The `ContentPlugin` will only serve assets it recognizes (unless it's a composite), so we need a corresponding `AssetPlugin`.
+* The `TagHandlerPlugin` plug-in will only generate requests for `ContentPlugin` instances it's associated with (unless it's a composite).
 
 ## Most Wanted List
 
 These are plug-ins we're not planning to write for 1.0, but which we believe our plug-in interfaces are capable of supporting, and for which we'd love to see contributions:
 
-* EcmaScript6 support so we can write standards based code now (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin` -- depends on the BRJS conformant library plug-in)
-* TypeScript for strongly typed JavaScript, including sourcemap support (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin` -- depends on the BRJS conformant library plug-in)
-* Bower style library support (`AssetLocationPlugin`, `AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* EcmaScript6 support so we can write standards based code now (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin` -- depends on the BRJS conformant library plug-in)
+* TypeScript for strongly typed JavaScript, including sourcemap support (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin` -- depends on the BRJS conformant library plug-in)
+* Bower style library support (`AssetLocationPlugin`, `AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
 * Bower package management support (`CommandPlugin`)
 * JsHint to provide JavaScript linting support (`TagHandlerPlugin` & `ContentPlugin`)
-* LessCSS to allow leaner style-sheets (`AssetPlugin`, `BundlerContentPlugin` & `BundlerTagHandlerPlugin`)
+* LessCSS to allow leaner style-sheets (`AssetPlugin`, `ContentPlugin` & `TagHandlerPlugin`)
 * UglifyJS version 2 minification, with multi-level source map support (`MinifierPlugin`)
 * Karma test runner for reliable browser based testing (`TestPlugin`)
 * Node.js test runner for reliable non-browser based testing (`TestPlugin`)
 * App-Cache support as an alternative to HTTP caching (`TagHandlerPlugin` & `ContentPlugin`)
-* Live-editing support from within Chrome (`BundlerTagHandlerPlugin` & `ContentPlugin`)
-* Live-reload support to aid mobile development on multiple devices (`BundlerTagHandlerPlugin`  & `ContentPlugin`)
+* Live-editing support from within Chrome (`TagHandlerPlugin` & `ContentPlugin`)
+* Live-reload support to aid mobile development on multiple devices (`TagHandlerPlugin`  & `ContentPlugin`)
 * Heroku/etc deployment support (`CommandPlugin`)
 
 We'll provide quick responsive support for anybody attempting to write any of these plug-ins that runs into problems in the core code base.
