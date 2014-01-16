@@ -1,7 +1,7 @@
 ## Acceptance Criteria
 
 1. we don't want to have to follow instructions to set-up our IDE
-2. we don't want to have to manually edit META-INF/service files to create new plug-ins since it's hard to explain and has no error feedback
+2. we don't want to have to manually edit 'META-INF/service' files to create new plug-ins since it's hard to explain and has no error feedback (ideally we'd use annotations rather than 'META-INF/service' files in the first place)
 3. we'd like a free build to create the plugin jar we distribute to others
 4. we don't want to have to run the build or install a jar to test our plug-in
 5. we'd like to be able to easilly debug our plug-in within the IDE
