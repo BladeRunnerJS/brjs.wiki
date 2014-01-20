@@ -15,6 +15,7 @@ This page details the types of tests we will be writing to cover the various bun
 * Application Thirdparty library
 * User Library
 * JS Patches directory
+* Unbundled-resources
  
 ## Bundler Plugins
 * JS Namespaced style bundling
