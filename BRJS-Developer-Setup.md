@@ -60,7 +60,10 @@ Alternatively, you can use EGit to import Git projects.
  - The zip is then built and placed in 'cutlass-sdk/build/distributions'
  - **The build is changing a lot at the moment, so this may change in the future**
 
+## Troubleshooting
+
+See the [Troubleshooting Guide](https://github.com/BladeRunnerJS/brjs/wiki/Troubleshooting)
+
 ## Useful stuff
 
 - [Gradle docs](http://www.gradle.org/documentation)
-- 
