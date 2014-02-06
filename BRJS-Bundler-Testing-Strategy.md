@@ -33,8 +33,8 @@ All the above can be combined with each other in a matrix for happy/unhappy path
 # Testing Strategy Proposal
 Separating out the tests into the various concerns that they have from a bundling perspective
  
-## Type A - Model/Bundle-level concerns
-* Covers tests where, given a model/directory structure, assert the outcome of a bundle reponse
+## Type A - Model/Bundle-level concerns (testing the 'engine' of the model)
+* Covers tests where, given a model/directory structure, assert the outcome of a bundle response
 * Covers model concerns regarding class references
  
 Covers the following areas:
