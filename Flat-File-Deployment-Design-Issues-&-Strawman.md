@@ -1,0 +1,50 @@
+There are a number of deployment related use cases that need to be considered when designing a solution for flat-file export:
+
+  * _Deployment Properties_: the ability to change some aspects of an app depending on where it is being deployed, like connecting to different RESTful servers in _Dev_, _UAT_ & _Prod_.
+  * _Versioned Caching_: the ability to indefinitely cache content until a new version of an app is released.
+  * _Locale Support_: the ability to serve up different content bundles for different locales.
+
+There are only 3 ways these kinds of use cases could be theoretically supported in a scalable way, by all current and future deployers (e.g. flat-file, War, Heroku, etc):
+
+  1. A lowest common denominator approach where we make flat-file deployment the primary target so that it will also work everywhere else too.
+  2. Creation of a set of generalized declarative operations that all deployers agree to support in a way that makes sense for that platform.
+  3. Bake-in a fixed number of concepts that all deployers agree to support.
+
+On investigation, it has so far been impossible to identify a realistic set of generalized operations that can meet even the current use cases, let alone all future ones. Therefore, approaches #1 and #3 seem to be the only possibilities. Examples of what the solutions might look like for these use cases are as follows:
+
+  * _Deployment properties_: use JNDI on JEE servers, or do build-time substitution otherwise.
+  * _Versioned caching_: use a filter to set the caching headers on JEE servers, an '.htaccess' file on Apache servers, and live without strong caching in flat-file export.
+  * _Locale support_: create locale specific versions of each page, and a forwarding page to route users to the correct locale.
+
+Within the existing version of BladeRunnerJS (only supporting deployment via Wars) we have only a single page per aspect that is dynamically localized on the server. We have identified a number of solutions that would allow localization switching to instead occur on the client:
+
+  1. Write all of the includes dynamically using JavaScript.
+  2. Write the entire page dynamically using JavaScript so that URLs containing _locale_ tokens (e.g. '%locale%') could be swapped with the active locale.
+  3. Create a dynamic `<base/>` tag that includes the active locale within it.
+  4. Create multiple locale specific version of the page, and convert the main index page into a switcher that forwards to the locale specific version of the page.
+
+The first option is messy anyway, but is made yet more difficult by our composable plug-in architecture, where content-plugin can be composed from the output of other content plug-ins, and where tag-handler plug-ins use content plug-ins to determine the requests that should be made to server.
+
+The second solution has the problem that the main index page is now obfuscated, making understanding and change by developers much harder.
+
+The base tag solution initially seems like a very elegant solution to the problem, but on closer inspection has a number of down-sides that must be considered:
+
+  * It requires a locale specific version of each content bundle to be created, whether it's needed or not.
+  * It requires a base tag to be dynamically written, which is risky, given all the problems we've had making just a regular base tag work in all browsers.
+  * It prevents us from fixing the problem that i18n can't currently be done for the index page.
+  * It requires the tag-handler and content-plugin interfaces to be changed.(`ContentPlugin.getValidDev/ProdContentPaths()`, `ContentPlugin.writeContent()` & `TagHandlerPlugin.writeDev/ProdTagContent()` will all need to change).
+  * It requires mediated access to the base tag if more than one process needs to change it.
+
+Therefore, my preference is for solution #3. The following is a proposal for a new URL structure that supports flat-file export as per solution #3:
+
+	`/` [locale forwarding page]
+	`/<locale>` [default page for default aspect]
+	`/page/<page>/<locale>` [given page for default aspect]
+	`/bundle/<version>/<content-path>` [content bundle for default aspect]
+
+	`/aspect/<aspect>/` [locale forwarding page]
+	`/aspect/<aspect>/<locale>` [default page for given aspect]
+	`/aspect/<aspect>/page/<page>/<locale>` [given page for given aspect]
+	`/aspect/<aspect>/bundle/<version>/<content-path>` [content bundle for given aspect]
+
+Re-questioning everything has made me wonder why we use a base tag even for versioning, since this can just as easily be solved prefixing the content paths returned from `ContentPlugin.getValidDev/ProdContentPaths()` with `bundle/<version>`, and so I propose we make this change at the same time.
