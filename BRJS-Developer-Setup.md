@@ -26,7 +26,7 @@ This page walks through the setup for developing core BladeRunnerJS, not BladeRu
  - `git checkout develop`
 
 
-You may need to run `git submodule update` when changing branches if submodules have changed
+You may need to run `git submodule sync` and `git submodule update` when changing branches if submodules have changed.
 
 ## Setup the IDE
 These steps walkthrough setting up Eclipse, if you're using a different IDE you're on your own :)
