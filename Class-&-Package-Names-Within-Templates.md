@@ -13,11 +13,11 @@ Storing the directory names using either title case, camel case, hyphenated lowe
 
 If we assume that new users will generally be using Node.js style classes, and will therefore never need to use fully qualified class names anywhere, then we could also allow richer names that would map directly to require names, but have an awkard mapping to their associated fully qualified class name, for example:
 
-    /my-lib/Class1 -> my_lib.Class1
+    my-lib/Class1 -> my_lib.Class1
 
 Alternatively, if we are happy to ignore web developers general practice of favouring lower-case directory and file names, we could use camel case names which map better from require path to fully qualified class name, for example:
 
-    /myLib/Class1 -> myLib.Class1
+    myLib/Class1 -> myLib.Class1
 
 At the very beginning we mentioned that an alternative would be to provide a temporary title case name for the duration of template creation only, but since users might not want to provide this we could, by default, just automatically convert the first letter of the given lower-case name to upper-case.
 
