@@ -42,10 +42,10 @@ Therefore, my preference is for solution #4. The following is a proposal for a n
 	`/page/<page>/<locale>` [given page for default aspect]
 	`/bundle/<version>/<content-path>` [content bundle for default aspect]
 
-	`/aspect/<aspect>/` [locale forwarding page]
-	`/aspect/<aspect>/<locale>` [default page for given aspect]
-	`/aspect/<aspect>/page/<page>/<locale>` [given page for given aspect]
-	`/aspect/<aspect>/bundle/<version>/<content-path>` [content bundle for given aspect]
+	`/<aspect>/` [locale forwarding page]
+	`/<aspect>/<locale>` [default page for given aspect]
+	`/<aspect>/page/<page>/<locale>` [given page for given aspect]
+	`/<aspect>/bundle/<version>/<content-path>` [content bundle for given aspect]
 
 Re-questioning everything has made me wonder why we use a base tag even for versioning, since this can just as easily be solved by prefixing the content paths returned from `ContentPlugin.getValidDev/ProdContentPaths()` with `bundle/<version>`, and so I propose we make this change at the same time.
 
