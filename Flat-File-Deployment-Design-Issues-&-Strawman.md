@@ -4,17 +4,17 @@ There are a number of deployment related use cases that need to be considered wh
   * _Versioned Caching_: the ability to indefinitely cache content until a new version of an app is released.
   * _Locale Support_: the ability to serve up different content bundles for different locales.
 
-There are only 3 ways these kinds of use cases could be theoretically supported in a scalable way, by all current and future deployers (e.g. flat-file, War, Heroku, etc):
+There are only 3 ways these kinds of use cases could be theoretically supported in a scalable way, by all current and future deployment plug-ins (e.g. flat-file, War, Apache, Heroku, etc):
 
   1. A lowest common denominator approach where we make flat-file deployment the primary target so that it will also work everywhere else too.
-  2. Creation of a set of generalized declarative operations that all deployers agree to support in a way that makes sense for that platform.
-  3. Bake-in a fixed number of concepts that all deployers agree to support.
+  2. Creation of a set of generalized declarative operations that all deployment plug-ins agree to support.
+  3. Bake-in a fixed number of concepts that all deployment plug-ins agree to support.
 
 On investigation, it has so far been impossible to identify a realistic set of generalized operations that can meet even the current use cases, let alone all future ones. Therefore, approaches #1 and #3 seem to be the only possibilities. Examples of what the solutions might look like for these use cases are as follows:
 
   * _Deployment properties_: use JNDI on JEE servers, or do build-time substitution otherwise.
   * _Versioned caching_: use a filter to set the caching headers on JEE servers, an '.htaccess' file on Apache servers, and live without strong caching in flat-file export.
-  * _Locale support_: create locale specific versions of each page, and a forwarding page to route users to the correct locale.
+  * _Locale support_: create locale specific versions of each page, and a forwarding page to route users to the correct locale (this is only one of the possible options here, the others are discussed below).
 
 Within the existing version of BladeRunnerJS (only supporting deployment via Wars) we have only a single page per aspect that is dynamically localized on the server. We have identified a number of solutions that would allow localization switching to instead occur on the client:
 
