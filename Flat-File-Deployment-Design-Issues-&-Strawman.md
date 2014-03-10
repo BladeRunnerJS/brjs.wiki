@@ -35,7 +35,7 @@ The base tag solution initially seems like a very elegant solution to the proble
   * It requires the tag-handler and content-plugin interfaces to be changed.(`ContentPlugin.getValidDev/ProdContentPaths()`, `ContentPlugin.writeContent()` & `TagHandlerPlugin.writeDev/ProdTagContent()` will all need to change).
   * It requires mediated access to the base tag if more than one process needs to change it.
 
-Therefore, my preference is for solution #4. The following is a proposal for a new URL structure that supports flat-file export as per solution #4:
+Therefore, my preference is for solution #4. The following is a proposal for a new URL structure that supports flat-file export as per solution #4 (this proposal addresses the future requirement of multiple pages per aspect too):
 
 	`/` [locale forwarding page]
 	`/<locale>` [default page for default aspect]
