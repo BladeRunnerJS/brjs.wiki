@@ -48,3 +48,8 @@ Therefore, my preference is for solution #4. The following is a proposal for a n
 	`/aspect/<aspect>/bundle/<version>/<content-path>` [content bundle for given aspect]
 
 Re-questioning everything has made me wonder why we use a base tag even for versioning, since this can just as easily be solved by prefixing the content paths returned from `ContentPlugin.getValidDev/ProdContentPaths()` with `bundle/<version>`, and so I propose we make this change at the same time.
+
+Other issues not currently addressed by this strawman:
+  1. How do prevent creating resources we aren't going to need?
+  2. What does a deployer plug-in look like, since much of the functionality will be common to all deployers, like the set of bundles at each URL?
+  3. What are the responsibilities of the new development filters that allow the same set of URLs to be served in development, even though no flat files will exist?
