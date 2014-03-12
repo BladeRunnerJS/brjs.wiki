@@ -23,6 +23,7 @@ In addition to the improved logging, some dependencies commands should be offere
 * `aspect-deps <app> <aspect>`
 * `workbench-deps <app> <aspect>`
 * `dep-insight <file>`
+* `dep-alias-insight <alias>`
 
 These should probably be modelled after gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
 
@@ -39,3 +40,9 @@ and this:
 
 	File 'novox/Class1.js' dependencies found:
 	    +--- 'novox/Class2.js'
+
+and finally this:
+
+	Alias 'the-alias' dependencies found:
+	    +--- 'novox/pkg/SomeClass.js'
+	    |    \--- 'novox/pkg/SomeUnusedClass.js'
