@@ -23,7 +23,7 @@ In addition to the improved logging, some dependencies commands should be offere
 * `aspect-deps <app> [<aspect>]`
 * `workbench-deps <app> <bladeset> <blade>`
 * `dep-insight <app> <require-path> [<aspect>]`
-* `dep-alias-insight <alias>`
+* `dep-alias-insight <app> <require-path> [<aspect>]`
 
 These should probably be modelled after gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
 
