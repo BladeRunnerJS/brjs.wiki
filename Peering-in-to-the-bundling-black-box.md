@@ -29,20 +29,22 @@ These should probably be modelled after gradle's `dependencies` and `dependencyI
 
 	Aspect 'default' dependencies found:
 	    +--- 'index.html' (seed file)
-	    |    \--- 'novox/Class1.js'
-	    |    |    +--- 'novox/Class2.js'
+	    |    \--- 'novox/Class1'
+	    |    |    +--- 'novox/Class2'
 	    +--- 'resources/xml/config.xml' (seed file)
-	    |    \--- 'novox/Class1.js' (*)
+	    |    \--- 'novox/Class1' (*)
 
 	    (*) - dependencies omitted (listed previously)
 
 and this:
 
-	File 'novox/Class1.js' dependencies found:
-	    +--- 'novox/Class2.js'
+	Source module 'novox/Class1' dependencies found:
+	    +--- 'novox/Class2'
+	    |    \--- 'index.html'
 
 and finally this:
 
 	Alias 'the-alias' dependencies found:
-	    +--- 'novox/pkg/SomeClass.js'
-	    |    \--- 'novox/pkg/SomeUnusedClass.js'
+	    +--- 'novox/pkg/SomeClass'
+	    |    \--- 'novox/pkg/SomeUnusedClass'
+	    |    |    \--- 'index.html'
