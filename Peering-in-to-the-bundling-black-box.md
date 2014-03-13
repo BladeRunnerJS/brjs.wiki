@@ -50,7 +50,7 @@ and finally this:
 	    class: 'acme.MegaClass' (defined in 'helperlib/resources/aliasDefinitions.xml' within group 'helperlib.g1')
 	         -- (selected for use within 'default-aspect/resources/aliases.xml')
 	
-	Alias 'the-alias' dependencies found:
+	Alias 'br.foo.the-alias' dependencies found:
 	    +--- 'novox/pkg/SomeClass'
 	    |    \--- 'novox/pkg/SomeUnusedClass'
 	    |    |    \--- 'index.html'
