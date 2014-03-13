@@ -44,6 +44,12 @@ and this:
 
 and finally this:
 
+	Alias 'br.foo.the-alias' composition:
+	    name: 'br.foolib.the-alias' (defined in 'br/foolib/resources/aliasDefinitions.xml')
+	    interface: 'br.foolib.TheInterface' (defined in 'br/foolib/resources/aliasDefinitions.xml')
+	    class: 'acme.MegaClass' (defined in 'helperlib/resources/aliasDefinitions.xml' within group 'helperlib.g1')
+	         -- (selected for use within 'default-aspect/resources/aliases.xml')
+	
 	Alias 'the-alias' dependencies found:
 	    +--- 'novox/pkg/SomeClass'
 	    |    \--- 'novox/pkg/SomeUnusedClass'
