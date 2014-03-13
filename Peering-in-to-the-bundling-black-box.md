@@ -20,9 +20,9 @@ Notice how all paths are relative to the aspect, so they are easier to read.
 
 In addition to the improved logging, some dependencies commands should be offered:
 
-* `aspect-deps <app> <aspect>`
-* `workbench-deps <app> <aspect>`
-* `dep-insight <file>`
+* `aspect-deps <app> [<aspect>]`
+* `workbench-deps <app> <bladeset> <blade>`
+* `dep-insight <app> <require-path> [<aspect>]`
 * `dep-alias-insight <alias>`
 
 These should probably be modelled after gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
