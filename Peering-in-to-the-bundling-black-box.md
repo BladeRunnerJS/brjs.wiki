@@ -1,49 +1,49 @@
-One of the complaints with the original bundling code was that it provided very little information as to why it had made the decisions it did, making debugging difficult. To overcome this in the new code-base, we will offer better logging and an improved dependencies command.
+# Dependency Analysis Commands
 
-# Bundler Logging
-
-Given a default aspect, with an 'index.html' page, and an xml config file ('config.xml'), both pointing to 'Class1.js', which itself points to 'Class2.js', we should get the following log output:
-
-	Handling logical request '/js/js.bundle' for app 'app1'.
-	Aspect 'default' identified as context for request '/js/js.bundle'.
-	Bundler 'JsCompositeBundler' identified as handler for request '/js/js.bundle'.
-	Aspect 'default' contains seed files 'index.html', 'resources/xml/config.xml'.
-	App 'app1' has source locations 'aspect-default/src', 'lib/lib1', 'bladeset-default/blades/blade-b1/src'.
-	File 'index.html' depends on 'novox/Class1.js'.
-	File 'resources/xml/config.xml' has no dependencies.
-	File 'novox/Class1.js' depends on 'novox/Class2.js'.
-	File 'novox/Class2.js' has no dependencies.
-
-Notice how all paths are relative to the aspect, so they are easier to read.
-
-# Dependencies Command
-
-In addition to the improved logging, some dependencies commands should be offered:
+As part of helping the developer debugging experience, BRJS provides the following commands to help visualise dependencies.
 
 * `aspect-deps <app> [<aspect>]`
 * `workbench-deps <app> <bladeset> <blade>`
-* `dep-insight <app> <require-path> [<aspect>]`
-* `dep-alias-insight <app> <require-path> [<aspect>]`
+* `dep-insight <app> <require-path> [<aspect>] [-a]`
 
-These should probably be modelled after gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
+The command output have been modelled upon gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
 
-	Aspect 'default' dependencies found:
-	    +--- 'index.html' (seed file)
-	    |    \--- 'novox/Class1'
-	    |    |    +--- 'novox/Class2'
-	    +--- 'resources/xml/config.xml' (seed file)
-	    |    \--- 'novox/Class1' (*)
+### brjs aspect-deps
+This command is to analyse the full set of dependencies for a given application aspect (e.g.`<myApp>/default-aspect`)
+```
+Aspect 'default' dependencies found:
+    +--- 'default-aspect/index.html' (seed file)
+    |    \--- 'novox/Class1'
+    |    |    +--- 'novox/Class2'
+    +--- 'resources/xml/config.xml' (seed file)
+    |    \--- 'novox/Class1' (*)
 
-	    (*) - dependencies omitted (listed previously)
+    (*) - dependencies omitted (listed previously)
+```
 
-and this:
+### brjs workbench-deps
+This command is similar to `aspect-deps` but allows you inspect dependencies for your blade's workbench.
+```
+Workbench dependencies found:    
+    +--- 'widget-bladeset/blades/clock/workbench/index.html' (seed file)
+    |    \--- 'default-aspect/src/novox/Class1.js'
+    |    \--- 'widget-bladeset/blades/clock/src/novox/widget/clock/Clock.js'
+    
+    (*) - dependencies omitted (listed previously)
+```
 
-	Source module 'novox/Class1' dependencies found:
-	    +--- 'novox/Class2'
-	    |    \--- 'index.html'
+### dep-insight (requirePath)
+This command allows you track your dependency in reverse and is useful to see why a specific class is being bundled that you don't expect.
 
-and finally this:
+```
+Source module 'novox/Class1' dependencies found:
+    +--- 'novox/Class2'
+    |    \--- 'index.html'
+```
 
+### dep-insight (alias)
+This command when used with the `-a` flag allows you to pass in an alias where you want dependency insight as to why/where it is being bundled from.
+```
 	Alias 'br.foo.the-alias' composition:
 	    name: 'br.foolib.the-alias' (defined in 'br/foolib/resources/aliasDefinitions.xml')
 	    interface: 'br.foolib.TheInterface' (defined in 'br/foolib/resources/aliasDefinitions.xml')
@@ -54,3 +54,22 @@ and finally this:
 	    +--- 'novox/pkg/SomeClass'
 	    |    \--- 'novox/pkg/SomeUnusedClass'
 	    |    |    \--- 'index.html'
+```
+
+The above commands are still quite new and we're considering making improvements/flags to help developers further. All usage feedback is welcome!
+
+# Bundler Logging
+
+Given a default aspect, with an 'index.html' page, and an xml config file ('config.xml'), both pointing to 'Class1.js', which itself points to 'Class2.js', we should get the following log output:
+
+    Handling logical request '/js/js.bundle' for app 'app1'.
+	Aspect 'default' identified as context for request '/js/js.bundle'.
+	Bundler 'JsCompositeBundler' identified as handler for request '/js/js.bundle'.
+	Aspect 'default' contains seed files 'index.html', 'resources/xml/config.xml'.
+	App 'app1' has source locations 'aspect-default/src', 'lib/lib1', 'bladeset-default/blades/blade-b1/src'.
+	File 'index.html' depends on 'novox/Class1.js'.
+	File 'resources/xml/config.xml' has no dependencies.
+	File 'novox/Class1.js' depends on 'novox/Class2.js'.
+	File 'novox/Class2.js' has no dependencies.
+
+Notice how all paths are relative to the aspect, so they are easier to read.
