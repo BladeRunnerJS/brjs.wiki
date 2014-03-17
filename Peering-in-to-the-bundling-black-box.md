@@ -2,13 +2,13 @@
 
 As part of helping the developer debugging experience, BRJS provides the following commands to help visualise dependencies.
 
-* `aspect-deps <app> [<aspect>]`
+* `app-deps <app> [<aspect>] [-A|--all]`
 * `workbench-deps <app> <bladeset> <blade>`
-* `dep-insight <app> <require-path> [<aspect>] [-a]`
+* `dep-insight <app> <require-path> [<aspect>] [-p|--prefix] [-a|--alias] [-A|--all]`
 
 The command output have been modelled upon gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
 
-### brjs aspect-deps
+### brjs app-deps
 This command is to analyse the full set of dependencies for a given application aspect (e.g.`<myApp>/default-aspect`)
 ```
 Aspect 'default' dependencies found:
@@ -20,6 +20,8 @@ Aspect 'default' dependencies found:
 
     (*) - dependencies omitted (listed previously)
 ```
+
+The `-p` prefix command-flag is powerful in that it will take the given `<require-path>` and find all dependencies for classes with that as it's prefix, E.g. 'novox'.
 
 ### brjs workbench-deps
 This command is similar to `aspect-deps` but allows you inspect dependencies for your blade's workbench.
