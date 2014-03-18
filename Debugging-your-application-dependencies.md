@@ -1,6 +1,7 @@
 # Dependency Analysis Commands
+##### Note: These commands were introduced in BRJS v0.5
+As part of helping the developer debugging experience, BRJS provides the following commands to help visualise dependencies.
 
-As part of helping the developer debugging experience, BRJS provides the following commands to help visualise dependencies (from BRJS v0.5 onwards).
 
 * `app-deps <app> [<aspect>] [-A|--all]`
 * `workbench-deps <app> <bladeset> <blade>`
