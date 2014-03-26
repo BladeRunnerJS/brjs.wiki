@@ -23,14 +23,11 @@ Here is an example of a unit test that chooses to enable file checking:
 	}
 
 And here is what memoizing model/plug-in code will look like:
-
-	private final File dir1 = new File("dir1");
-	private final File dir2 = new File("dir2");
 	
 	private Foo foo;
-	private final MemoizationGuard fooGuard = brjs.io().createMemoizationGuard(dir1, dir2);
+	private final MemoizationGuard fooGuard = brjs.io().createMemoizationGuard(dir());
 	private Bar bar;
-	private final MemoizationGuard barGuard = brjs.io().createMemoizationGuard(dir1, dir2);
+	private final MemoizationGuard barGuard = brjs.io().createMemoizationGuard(file("dir1"), file("dir2"));
 
 	public Foo getFoo() {
 		if(fooGuard.requiresMemoization()) {
@@ -57,3 +54,38 @@ Notice how we are making use of Java 7's _try-with-resources_ feature so we don'
 The `BRJS.getFileIterator()` convenience method will also be made available via `BRJS.io()`, but will be re-implemented on top of the `createMemoizationGuard()` method, so we will end up with:
 
 	brjs.io().getFileIterator(dir1);
+
+
+# An Aspect Oriented Approach
+
+Given that most methods within most classes will benefit from memoization, we are going to end up with a large job to make all these methods memoizing methods, and as a result wiil end up with much more complicated classes as a result of all this memoization boiler-plate. A potentially quicker approach, that would also give us simpler and easier to maintain code, would be use to an AOP compiler like AspectJ.
+
+By using the AspectJ compiler our model code would instead look like this:
+
+	private Foo foo;
+	private Bar bar;
+
+	@Memoizable
+	public Foo getFoo() {
+		return createNewFoo();
+	}
+
+	@Memoizable(dirs={"dir1", "dir2"})
+	public Bar getBar() {
+		return createNewBar();
+	}
+
+Here, the `Memoizable` annotation could be applied to any class that implements a new `Directory` interface (which `Node` automatically would), having following methods:
+
+	interface Directory {
+		File dir();
+	}
+
+Then, classes that applied the `@Memoizable` annotation without providing any attributes would default to using `dir()`, whereas if the `dirs` attribute was provided, its values would be relative to `dir()`.
+
+Although using AspectJ provides many advantages, it also imposes some limitations that must be taken into account:
+
+  * We become limited to using the AspectJ compiler (a modified Eclipse compiler) to compile our source code.
+  * Support for new versions of Java (e.g. Java8) will lag behind the normal release date.
+  * The AspectJ compiler is not supported by Gradle out-of-the-box, so we would need to use a third-party plug-in or recipe.
+  * There may be some re-factorings that can only be done if you have an AspectJ plug-in installed for your IDE, though plug-ins are available for Eclipse, IntelliJ & Netbeans, etc.
