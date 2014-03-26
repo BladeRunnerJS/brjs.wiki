@@ -25,7 +25,7 @@ Here is an example of a unit test that chooses to enable file checking:
 And here is what memoizing model/plug-in code will look like:
 
 	private final File dir1 = new File("dir1");
-	private final File dir2 = new File("dir1");
+	private final File dir2 = new File("dir2");
 	
 	private Foo foo;
 	private final MemoizationGuard fooGuard = brjs.io().createMemoizationGuard(dir1, dir2);
@@ -53,3 +53,7 @@ And here is what memoizing model/plug-in code will look like:
 	}
 
 Notice how we are making use of Java 7's _try-with-resources_ feature so we don't need to remember to signal the end of the memoization block, and don't need to worry about any exceptions that might be thrown.
+
+The `BRJS.getFileIterator()` convenience method will also be made available via `BRJS.io()`, but will be re-implemented on top of the `createMemoizationGuard()` method, so we will end up with:
+
+	brjs.io().getFileIterator(dir1);
