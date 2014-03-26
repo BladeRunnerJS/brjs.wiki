@@ -14,12 +14,12 @@ Here is an example of a unit test that chooses to enable file checking:
 
 	@Before
 	public void setup() {
-		brjs.io.installFileAccessChecker();
+		brjs.io().installFileAccessChecker();
 	}
 
 	@After
 	public void tearDown() {
-		brjs.io.uninstallFileAccessChecker();
+		brjs.io().uninstallFileAccessChecker();
 	}
 
 And here is what memoizing model/plug-in code will look like:
@@ -27,14 +27,14 @@ And here is what memoizing model/plug-in code will look like:
 	private final File dir1 = new File("dir1");
 	private final File dir2 = new File("dir1");
 	
-	private final Foo foo;
-	private final ModificationChecker fooChecker = brjs.io.createModificationChecker(dir1, dir2);
-	private final Bar bar;
-	private final ModificationChecker barChecker = brjs.io.createModificationChecker(dir1, dir2);
+	private Foo foo;
+	private final MemoizationGuard fooGuard = brjs.io().createMemoizationGuard(dir1, dir2);
+	private Bar bar;
+	private final MemoizationGuard barGuard = brjs.io().createMemoizationGuard(dir1, dir2);
 
 	public Foo getFoo() {
-		if(fooChecker.hasChangedSinceLastCheck()) {
-			try(fooChecker.allowFileAccess()) {
+		if(fooGuard.requiresMemoization()) {
+			try(fooGuard.memoize()) {
 				foo = createNewFoo();
 			}
 		}
@@ -43,8 +43,8 @@ And here is what memoizing model/plug-in code will look like:
 	}
 
 	public Bar getBar() {
-		if(barChecker.hasChangedSinceLastCheck()) {
-			try(barChecker.allowFileAccess()) {
+		if(barGuard.requiresMemoization()) {
+			try(barGuard.memoize()) {
 				bar = createNewBar();
 			}
 		}
