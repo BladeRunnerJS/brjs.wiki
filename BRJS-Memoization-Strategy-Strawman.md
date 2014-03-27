@@ -114,3 +114,6 @@ Additionally, switching to Java 8 has a number of associated advantages:
   * We can start making use of streams to parallelize our workload across the available cores provided by the CPU.
   * Plug-ins can make use of the Nashorn compiler to run JavaScript efficiently.
   * We can use lambdas to simplify the many `Commander` classes used within our spec tests.
+
+Given that some CaplinTrader users will not be able to install Java 8 on their developer machines for some time yet, for the time being we could use [retrolambda](https://github.com/orfjackal/retrolambda) (via the [gradle retrolambda plug-in](https://github.com/evant/gradle-retrolambda)), to allow the use of lambdas and the Java 8 compiler now, but with all tests being run against transpiled Java 7 byte code.
+
