@@ -86,6 +86,31 @@ Then, classes that applied the `@Memoizable` annotation without providing any at
 Although using AspectJ provides many advantages, it also imposes some limitations that must be taken into account:
 
   * We become limited to using the AspectJ compiler (a modified Eclipse compiler) to compile our source code.
-  * Support for new versions of Java (e.g. Java8) will lag behind the normal release date.
+  * Support for new versions of Java (e.g. Java8) will lag behind the normal release date (historically, by between 12 to 15 months).
   * The AspectJ compiler is not supported by Gradle out-of-the-box, so we would need to use a third-party plug-in or recipe.
   * There may be some re-factorings that can only be done if you have an AspectJ plug-in installed for your IDE, though plug-ins are available for Eclipse, IntelliJ & Netbeans, etc.
+
+# A Java 8 Approach
+
+By making use of Java 8's lambda syntax, we can remove almost all of the boiler plate associated with memoization, without the need for AOP:
+
+	private MemoizedValue<Foo> foo = new MemoizedValue<>(dir());
+	private MemoizedValue<Bar> bar = new MemoizedValue<>(file("dir1"), file("dir2"));
+	
+	public Foo getFoo() {
+		return foo.value(() -> {
+			return new Foo(getBar());
+		});
+	}
+	
+	public Bar getBar() {
+		return bar.value(() -> {
+			return new Bar(getBaz());
+		});
+	}
+
+Additionally, switching to Java 8 has a number of associated advantages:
+
+  * We can start making use of streams to parallelize our workload across the available cores provided by the CPU.
+  * Plug-ins can make use of the Nashorn compiler to run JavaScript efficiently.
+  * We can use lambdas to simplify the many `Commander` classes used within our spec tests.
