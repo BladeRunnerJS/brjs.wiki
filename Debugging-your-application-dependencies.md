@@ -36,6 +36,13 @@ Workbench dependencies found:
     (*) - dependencies omitted (listed previously)
 ```
 
+### brjs bundle-deps
+This command gives you exactly the same functionality as provided by `aspect-deps` and `workbench-deps`, but does so in a more generic manner by requiring you to provide the path to a bundlable directory, rather than providing context specific arguments for this. This means you can also use this command to inspect the bundles that would be generated for library, aspect, blade-set, blade and workbench tests.
+
+For example, to see the bundle dependencies for the unit tests within a blade 'myblade', within the blade-set 'mybladeset', within the app 'myapp', you would need to run:
+
+    ./brjs bundle-deps ../apps/myapp/mybladeset-bladeset/blades/myblade/tests/test-unit/js-test-driver
+
 ### dep-insight (requirePath)
 This command allows you track your dependency in reverse and is useful to see why a specific class is being bundled that you don't expect.
 
