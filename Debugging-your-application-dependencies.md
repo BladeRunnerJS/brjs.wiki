@@ -5,7 +5,7 @@ As part of helping the developer debugging experience, BRJS provides the followi
 
 * `app-deps <app> [<aspect>] [-A|--all]`
 * `workbench-deps <app> <bladeset> <blade>`
-* `bundle-deps <bundle-dir>`
+* `bundle-deps <bundle-dir> [-A|--all]`
 * `dep-insight <app> <require-path> [<aspect>] [-p|--prefix] [-a|--alias] [-A|--all]`
 
 The command output have been modelled upon gradle's `dependencies` and `dependencyInsight` commands, and provide output like this:
