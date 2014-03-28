@@ -4,7 +4,7 @@ As part of helping the developer debugging experience, BRJS provides the followi
 
 
 * `app-deps <app> [<aspect>] [-A|--all]`
-* `workbench-deps <app> <bladeset> <blade>`
+* `workbench-deps <app> <bladeset> <blade> [-A|--all]`
 * `bundle-deps <bundle-dir> [-A|--all]`
 * `dep-insight <app> <require-path> [<aspect>] [-p|--prefix] [-a|--alias] [-A|--all]`
 
