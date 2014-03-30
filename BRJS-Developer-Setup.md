@@ -14,6 +14,16 @@ This page walks through the setup for developing core BladeRunnerJS, not BladeRu
  - `git config --global user.email <Your Email>`
  - Make sure the email is the same as the one used for your GitHub account
 
+## Install JDK
+
+BRJS is written and compiled using Java 8, but we distribute it and run the tests against it using Java 7, courtesy of [retrolambda](https://github.com/orfjackal/retrolambda). Because of this, you will need to do the following:
+
+  * Install both Java 7 and Java 8 JDKs.
+  * Configure `JAVA7_HOME` to point to the Java 7 JDK home directory.
+  * Configure `JAVA8_HOME` to point to the Java 8 JDK home directory.
+  * Configure `JAVA_HOME` to point to either the Java 7 or the Java 8 JDK home directory, as you prefer.
+  * Configure the `path` environment variable to include `$JAVA_HOME/bin`.
+
 ## Get the Source
 - Clone the BRJS repo
  - `git clone git@github.com:BladeRunnerJS/brjs.git`
