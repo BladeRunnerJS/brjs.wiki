@@ -52,6 +52,8 @@ could be automatically wrapped in a define module, where the transpiled class lo
 
 Here, only the static dependencies are required. This however is not a problem since all of the NamespacedJs modules will need to be explicitly globalized so they are available within the index page, and so that fully qualified class names within config files can still be resolved. Although a NamespacedJs source module (`NS1`) may have a static dependency on a CommonJs source module (`C1`), which itself has a static dependency on another NamespacedJs source module (`NS2`), this isn't a problem since all of the dependencies that `NS2` needs to define itself will be required in-line before the definition occurs.
 
+The new `requireAll()` method introduced above can be defined globally, rather than being provided separately for each source module, since it does not need to support relative require paths.
+
 ## Automatically Determining Static Dependencies
 
 Currently, in BladeRunnerJS 0.6, static dependencies are defined using a hard-coded regular expression that looks for invocations of any of the following methods:
@@ -89,4 +91,4 @@ For example, in this class:
 
 `'pkg/Class1'` has incorrectly been defined as a static dependency because of the curly brace within the literal regular expression. Assuming that `'pkg/Class1'` itself depends on `'pkg/Class2'`, and has caused it to be defined for the first time, then we would end up with a circular dependency when processing the defines.
 
-Whereas the `require()` method should fail-fast if it asked for a module that is currently in the process of being defined (a catastrophic circular dependency), the `requireAll()` method can simply ignore log a warning, but otherwise ignore subsequent requests for a module that is still being constructed. In most cases, programs with incorrectly determined static dependencies will still continue to work, and the developer will still get a good error message for cases where a modules that needs to exist has not yet been created, plus a warning in the logs showing the ultimate source of the problem.
+Whereas the `require()` method should fail-fast if it asked for a module that is currently in the process of being defined (a catastrophic circular dependency), the `requireAll()` method can simply log a warning, but otherwise ignore subsequent requests for a module that is still being constructed. In most cases, programs with incorrectly determined static dependencies will still continue to work, and the developer will still get a good error message for cases where a modules that needs to exist has not yet been created, plus a warning in the logs showing the ultimate source of the problem.
