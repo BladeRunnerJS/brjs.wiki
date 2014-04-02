@@ -70,6 +70,10 @@ To overcome this problem, we ideally need to be able to detect which dependencie
 
   * `JsCommentStripper` -> `StringStripper` -> `CodeBlockStripper`
 
+or alternatively this:
+
+  * `StringStripper` -> `JsCommentStripper` -> `CodeBlockStripper`
+
 While `JsCommentStripper` is a pre-existing class that is already known to be reliable, `StringStripper` and `CodeBlockStripper` would be new classes. The `CodeBlockStripper` would be a very simple class that counts opening and closing curly braces, so it always knows how many levels of indentation it is within, where it only outputs code in the global scope. This naïve implementation can only work reliably if the code it given to process has first been stripped of comments and strings, since these might contain curly braces that shouldn't be counted, hence the need for the `JsCommentStripper` and the `StringStripper`.
 
 To determine the complete list of dependencies we would run the trie over the class after it has been stripped of comments, whereas to determine the list of static dependencies we would run the trie over the class after it has been through the code-block stripper.
@@ -95,13 +99,43 @@ Whereas the `require()` method should fail-fast if it asked for a module that is
 
 ## Potential Bugs From Not Using A Parser
 
+Depending on how we order our filter chain, there will always be some bugs compared to using a proper JavaScript parser.
+
+### Comment Stripping First
+
+If we order our filter chain like this:
+
+  * `JsCommentStripper` -> `StringStripper` -> `CodeBlockStripper`
+
+then we will have these potential bugs:
+
 Comment Stripper (only a problem if in global scope):
-  * `"//"` (lose dependency at the end of the line)
-  * `"/*"` (lose all dependencies after this appears)
+  * `"//"` (lose dependency at the end of the line) (*high probability*)
+  * `"/*"` (lose all dependencies after this appears) (*medium probability*)
 
 String Stripper (only a problem if in global scope):
-  * `/["]*/` (lose dependency at the end of the line)
+  * `/["]*/` (lose dependency at the end of the line) (*medium probability*)
+
+Code-Block Stripper:
+  * `/[}]*/` (gain dependencies in non global scope) (*medium probability*)
+  * `/[{]*/` (lose dependencies in non global scope) (*medium probability*)
+
+### String Stripping First
+
+Whereas if we order our filter chain like this:
+
+  * `StringStripper` -> `JsCommentStripper` -> `CodeBlockStripper`
+
+then we will have these potential bugs:
+
+String Stripper (only a problem if in global scope):
+  * `/* ' */` (lose dependency at the end of the line) (*very low probability*)
+
+Comment Stripper (only a problem if in global scope):
+  * `/[/*]/` (lose dependencies to the end of the file) (*low probability*)
 
 Code-Block Stripper:
   * `/[}]*/` (gain dependencies in non global scope)
   * `/[{]*/` (lose dependencies in non global scope)
+
+Stripping strings first is therefore the best approach.
