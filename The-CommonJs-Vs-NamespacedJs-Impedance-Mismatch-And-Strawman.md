@@ -92,3 +92,16 @@ For example, in this class:
 `'pkg/Class1'` has incorrectly been defined as a static dependency because of the curly brace within the literal regular expression. Assuming that `'pkg/Class1'` itself depends on `'pkg/Class2'`, and has caused it to be defined for the first time, then we would end up with a circular dependency when processing the defines.
 
 Whereas the `require()` method should fail-fast if it asked for a module that is currently in the process of being defined (a catastrophic circular dependency), the `requireAll()` method can simply log a warning, but otherwise ignore subsequent requests for a module that is still being constructed. In most cases, programs with incorrectly determined static dependencies will still continue to work, and the developer will still get a good error message for cases where a modules that needs to exist has not yet been created, plus a warning in the logs showing the ultimate source of the problem.
+
+## Potential Bugs From Not Using A Parser
+
+Comment Stripper (only a problem if in global scope):
+  * `"//"` (lose dependency at the end of the line)
+  * `"/*"` (lose all dependencies after this appears)
+
+String Stripper (only a problem if in global scope):
+  * `/["]*/` (lose dependency at the end of the line)
+
+Code-Block Stripper:
+  * `/[}]*/` (gain dependencies in non global scope)
+  * `/[{]*/` (lose dependencies in non global scope)
