@@ -9,6 +9,9 @@
   7. We'd like the opportunity to use spec test to create automated tests for our plug-in
   8. We'd like it to be easy to fix any bugs we find in the model code and/or easilly update to the latest version of the model code
   9. We'd like not to have to download the source code since developers may have an aversion to having to work with source or installing Git.
+  10. Projects must be able to use dependencies from other libraries.
+  11. Allow use of development plug-in from the command without requiring the use of an IDE.
+  12. It would be preferable not to force Gradle on people.
 
 ## Proposal
 
