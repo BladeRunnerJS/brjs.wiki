@@ -1,6 +1,5 @@
-This wiki page is to talk about `require(<requirePath>)`, how they work and to give examples.
+This wiki page is to talk about the `require(<requirePath>)` mechanism, to document how it works, and to give examples.
 
-### Vendor libs (e.g. jQuery)
 Say you have an application as follows:
 
 ```
@@ -13,16 +12,12 @@ apps/
 | - | - libs/jquery/jQuery-2.0.0.js
 ```
 
-If you wanted to include `jQuery-2.0.0.js` as a dependency:
-`require('jquery');`
-The important thing to note here is that the `foldername` of the jquery library is used as the parameter.
+If you wanted to include `jQuery-2.0.0.js` as a dependency you would write
+`require('jquery');`. The important thing to note here is that it's the directory name of the jquery library that is used as the parameter.
 
-`require()` also supports relative paths. E.g. If App.js wanted to pull in Util.js:
-`require('./subfolder/Util.js');`
-The alternative would be to use an explicit require path:
-`require('testapp/subfolder/Util.js');
+`require()` also supports relative paths. For example if 'App.js' wanted to pull in 'Util.js' you could write `require('./subfolder/Util.js');`. Or, alternatively, you could use an absolute require path instead, and write `require('testapp/subfolder/Util.js');`.
 
-### User Libraries
+### BRJS Libraries
 ```
 apps/
 | - testapp/
@@ -35,24 +30,21 @@ apps/
 | - | - | - myLibrary/subfolder/MyClassB.js
 | - | - | - br.manifest
 ```
-By default, the requirePath for MyClassA.js would be `require('myLibrary/MyClassA');`
-However, this can be manipulated by the requirePrefix.
+By default, the `requirePath` for 'MyClassA.js' would be `require('myLibrary/MyClassA');`, but this can be manipulated using the `requirePrefix` 'br.manifest' manifest attribute:
 
-The `br.manifest` has a config line for `requirePrefix`:
 ```
 requirePrefix: myLibrary
 ```
 
-We can edit the requirePrefix to manipulate how we require the library and it's classes by changing the above property. E.g. changing it to `requirePrefix: myCompanyName/myLibrary`
-
-Then the require path for MyClassA changes to:
-`require('myCompanyName/myLibrary/MyClassA')` 
+We can edit the `requirePrefix` attribute to manipulate how we require the library and it's classes by changing the above property. For example, changing it to `requirePrefix: myCompanyName/myLibrary`, requires that the require path for MyClassA to become `require('myCompanyName/myLibrary/MyClassA')`.
 
 The important thing to note is that this has not lead to any file structure changes on disk.
 
-### Legacy library.manifest files
+### Thirdparty Libraries
 
-These manifest files are associated with thirdparty libraries and allow you to configure it's dependencies and `exports` value.
+Thirdparty libraries have a 'library.manifest' file that allows you configure the dependencies of the library, and what the library exports when it's required, using the `exports` value
+
+Assuming we have an application that looks like this:
 
 ```
 apps/
@@ -70,7 +62,9 @@ apps/
 | - | - | - | - library.manifest
 | - | - | - | - css/extraStyles.css
 ```
-Assuming that jquery_plugin depends on jquery, the `library.manifest` contents would be:
+
+given that 'jquery_plugin' depends on 'jquery', the `library.manifest` file for 'jquery_plugin' would look like this:
+
 ```
 depends: jquery
 js: plugin.js
@@ -78,14 +72,14 @@ css: css/extraStyles.css
 exports: jquery_plugin.object
 ```
 
-- `depends` lists the dependencies with a comma separated list in the order that this jquery_plugin relies on them
-- `js` lists the JS classes the order in which library will be load relative to the jquery_plugin folder root
-- `css` lists the CSS files in the order that they will be loaded
-- `exports` allows you to define a specific JS object which will be handed to the code whenever something requires this library.
+Here's the complete list of manifest attributes:
 
-E.g. When someone requires this library via `require('jquery_plugin');`, the object returned will be `jquery_plugin.object`.
+- `depends` a comma delimited list of dependencies for the library, the order of which has no effect.
+- `js` a comma delimited list JavaScript files to include within the source module for this library, included in the given order, where the paths are relative to the library root directory.
+- `css` a comma delimited list CSS files to be bundled when this library is used, included in the given order, where the paths are relative to the library root directory.
+- `exports` the JavaScript object that will be returned each time `require()` is invoked for this particular library.
 
-At times, it may not make sense to return any specific object and the `exports` value can be set to null.
+Using the `exports` attribute from the earlier example, when someone requires the library via `require('jquery_plugin');` the `jquery_plugin.object` object will be returned. At times, it may not make sense to return any specific object, in which case `exports` can be set to `null`.
 
 
 
