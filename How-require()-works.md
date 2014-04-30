@@ -50,7 +50,7 @@ Then the require path for MyClassA changes to:
 
 The important thing to note is that this has not lead to any file structure changes on disk.
 
-#### Legacy library.manifest files
+### Legacy library.manifest files
 
 These manifest files are associated with thirdparty libraries and allow you to configure it's dependencies and `exports` value.
 
