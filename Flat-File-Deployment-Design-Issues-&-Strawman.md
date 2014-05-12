@@ -1,3 +1,5 @@
+## Strawman
+
 There are a number of deployment related use cases that need to be considered when designing a solution for flat-file export:
 
   * _Deployment Properties_: the ability to change some aspects of an app depending on where it is being deployed, like connecting to different RESTful servers in _Dev_, _UAT_ & _Prod_.
@@ -58,3 +60,40 @@ Within development, there will still be a requirement to have some development f
 Other issues not currently addressed by this strawman:
   1. How do prevent creating resources we aren't going to need?
   2. What does a deployer plug-in look like, since much of the functionality will be common to all deployers, like the set of bundles at each URL?
+
+## Implementation Details
+
+`BRJSDevFilter` (formerly `BRJSFilter`):
+  * Redirect to `BRJSServlet` if `ServerRequestHandler.canHandleLogicalRequest()` returns `true`
+
+`BRJSDevServlet` (formerly `BRJSServlet`):
+  * Pass to `ServerRequestHandler.handleLogicalRequest()`
+
+`BRJSProdFilter`:
+  * `*/v/<version>/*` (set `Cache-Control` header depending on whether it maches this path or not)
+  * `*.html` (set `Content-Type` header to 'UTF-8')
+
+`ServerRequestHandler`:
+  * Has a `ContentPathParser` that recognizes the following paths:
+    * `[/<aspect>]/` [locale forwarding page]
+    * `[/<aspect>]/<locale>/` [aspect index page]
+    * `[/<aspect>]/v/<version>/<content-path>` [aspect content bundle]
+    * `[/<aspect>]/workbench/<bladeset>/<blade>/` [locale forwarding page]
+    * `[/<aspect>]/workbench/<bladeset>/<blade>/<locale>/` [workbench index page]
+    * `[/<aspect>]/workbench/<bladeset>/<blade>/v/<version>/<content-path>` [workbench content bundle]
+  * Throws an exception if `<aspect>` is explicitly set to 'default' rather than just omitting it.
+  * Uses a `RequestDispatcher` to serve page content or `BundlableNode.handleLogicalRequest()` to handle the bundle requests.
+
+`ContentRequestHandler` (formerly `LogicalRequestHandler`):
+  * Used by `BundlableNode.handleLogicalRequest()`
+
+`App.export()`:
+  * Uses `ServerRequestHandler.getContentPathParser()` to ensure the exported app request paths are identical to what we handle in development.
+
+Other Changes:
+  * At the moment `BRJSDevServlet` uses the `BladerunnerUri` class to determine the `scopePath`, and `App.getBundlableNode()` to convert the `scopePath` part of the `BladerunnerUri` to a `BundlableNode`, but `BladerunnerUri` and `App.getBundlableNode()` should be deleted once we are dealing primarily with logical paths, rather than physical paths the server can understand.
+
+Outstanding Questions:
+  * Is it acceptable to have '/en' in the request path (e.g. <http://www.acme.com/en/>) even if there is only one locale?
+  * Should the locale switching page be editable by the user, or held internally?
+  * Will this affect the `AppCache` plug-in?
