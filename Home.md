@@ -1,5 +1,6 @@
 The BladeRunnerJS (BRJS) Wiki contains information about BRJS core development and **design discussion**. Some of this information may transition to refined documentation over time.
 
+* [Introduction to Bundling in BladeRunnerJS](https://github.com/BladeRunnerJS/brjs/wiki/BladeRunnerJS-Bundling)
 * [Debugging Your Application Dependencies](https://github.com/BladeRunnerJS/brjs/wiki/Debugging-your-application-dependencies)
 * [Model And Plugin Design](https://github.com/BladeRunnerJS/brjs/wiki/Model-And-Plugin-Design)
 * [BladeRunnerJS Plugin Development Guide](https://github.com/BladeRunnerJS/brjs/wiki/BladeRunnerJS-Plugin-Development-Guide)
