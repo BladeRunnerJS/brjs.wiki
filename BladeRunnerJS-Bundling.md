@@ -39,7 +39,7 @@ _Assets_ that contain references to other _assets_ that should also be bundled a
   * HTML Templates
   * XML Configuration
 
-JavaScript Source is a special type of _linked-asset_ known as a _source-module_. _Source-Modules_ are addressable using a require path, and usually relate to a single JavaScript file on disk, but _source-modules_ may also be composed of multiple JavaScript files too.
+JavaScript Source is a special type of _linked-asset_ known as a _source-module_. _Source-Modules_ are addressable using a require path, and usually relate to a single JavaScript file on disk, but a single _source-module_ may also be composed from multiple JavaScript files too.
 
 
 ## Asset Containers & Asset Locations
@@ -61,16 +61,16 @@ _Asset-Locations_ on the other hand represent the exact directories within an _a
 
 Whereas the discovery of the available _asset-containers_ is a model concern, the discovery of the _asset-locations_ within each _asset-container_ is a plug-in concern (the `AssetLocationPlugin` in this case).
 
-Some _asset-containers_ are _bundlable_, since there is a scenario for which it is useful to create a _bundle_ for them (see 'When we bundle assets'). Such _bundlable_ _asset-containers_ provide a list of the related _asset-containers_ that should also be scanned when a _bundle_ is to be generated.
+Some _asset-containers_ are _bundlable_, since there is a corresponding scenario for which it is useful to create a _bundle_ for them (see 'When we bundle assets'). Such _bundlable_ _asset-containers_ provide a list of the related _asset-containers_ that should also be included when a _bundle_ is to be generated.
 
 
 ## How assets are bundled together
 
-We start by determining a list of _seed_ _linked-assets_ for the _bundlable_ _asset-container_ in question, and add these to the backlog of _linked-assets_ that need to be processed. One _linked-asset_ from the backlog is processed at a time, as follows:
+The bundling process starts by determining a list of _seed_ _linked-assets_ for the _bundlable_ _asset-container_ in question, and adding these to the backlog of _linked-assets_ that need to be processed. One _linked-asset_ from the backlog is processed at a time, as follows:
 
   * Any _source-modules_ referred to by the _linked-asset_ are added to the backlog (remembering that _source-modules_ are by definition _linked-assets_).
   * The _asset-location_ within which the _source-module_ resides, and any dependent _asset-locations_ of that _asset-location_, are scanned for more _linked-assets_ to be added to the backlog.
-  * Only _source-modules_ and _asset-locations_ that have never been processed before are added to the backlog, so that each is only processed once, and so that processing does not continue indefinitely.
-  * _linked-assets_ that contain references to aliases have the alias de-referenced so that the concrete _source-module_ can again be added to the backlog.
+  * Only _source-modules_, _linked-assets_ and _asset-locations_ that have never been processed before are re-processed, so that each is only processed once, and so that processing does not continue indefinitely.
+  * _linked-assets_ that contain references to _aliases_ are processed in much the same way as if they had direct _source-module_ references, except that the _alias_ is swapped for the concrete _source-module_ it points as part of the bundling process.
   * Once the backlog is empty, the final _bundle-set_ has effectively been generated, containing the list of all _source-modules_, _aliases_ and _asset-locations_ that could potentially be bundled.
-  * Exactly which bits of the _bundle-set_ will actually be sent to the client depends on the tags used within the index page, and whether the `HTMLResourceService` and `XMLResourceService` classes have been used within the application.
+  * Exactly which bits of the _bundle-set_ will actually be sent to the client depends on the tags used within the index page, and whether the `HTMLResourceService` and `XMLResourceService` classes are used within the application.
