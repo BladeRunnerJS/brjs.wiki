@@ -1,16 +1,18 @@
-**This is still a work in progress**
-
 ---
-## Release Notes ##
-- *Release options are created throughout the sprint* and stored in `releases/<tag.version>.json` in the format:
+## Release Notes & Metadata ##
+
+- Release metadata is stored in `releases/<tag.version>.json` in the format:
+
 ```
 {
-    "milestone": "milestone",
+    "milestone": "milestoneId",
     "name": "name of the release - probably the same as the tag",
     "description": "release highlights",
     "prerelease": true|false
 }  
 ```
+
+- Freeform release notes are stored in `releases/<tag.version>.md`. This is a freeform text area in markdown format.
 
 ## Creating the release tag ##
 - CI runs the various tests and goes green
@@ -18,12 +20,15 @@
 - **push the tag**
 
 ## Generate the release notes ##
+
 - The build first finds all issues in the milestone that are closed using the GitHub API
-   - the milestone is in `release/<tag>.json`
+   - the milestoneID is in `releases/<tag>.json`
    - `GET https://api.github.com/repos/BladeRunnerJS/brjs/issues?milestone=<milestone>&state=closed`
-   - using the description field from `release/<tag>.json` as the main body of the uploaded release note, appending the completed issues  
+   - only issues with set labels are included in this list, this is currently 'bug', 'feature', 'enhancement' or 'experience'. Issues labeled 'invalid', 'duplicate' or 'wont-fix' are ignored.
+- It then appends this to the bottom of the markdown in `releases/<tag>.md`
 
 ## Creating the release ##
+
 - **Trigger the release stage in CI**
   - This will calculate the latest annotate tag (the one we just made)
      - using `git describe --abbrev=0`
