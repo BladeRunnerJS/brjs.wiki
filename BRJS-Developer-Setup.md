@@ -45,7 +45,7 @@ These steps walkthrough setting up Eclipse, if you're using a different IDE you'
  - In the 'brjs' directory: `./gradlew eclipse`
 - Start Eclipse
 - Select `File -> Import -> General -> Existing projects into workspace`
-- Under `options` click `Search for nested projects` (You'll need Eclipse Kepler to see this option) 
+- Under `options` click `Search for nested projects` (You'll need Eclipse Kepler to see this option)
 - Select the `brjs` folder as the root directory and select all of the folders
 - Click finish
 - Eclipse should now be set up and all project dependencies configured
@@ -66,8 +66,8 @@ Alternatively, you can use EGit to import Git projects.
 
 - To run the build, run `./gradlew build` from the brjs directory.
 - To run 'build' or 'test' for a particular project, navigate to that directory and run `./gradlew test` or `./gradlew build`.
-- To build the distributable, either run `./gradlew :cutlass-sdk:build` or navigate to the 'cutlass-sdk' directory and run `../gradlew build`.
- - The zip is then built and placed in 'cutlass-sdk/build/distributions'
+- To build the distributable, either run `./gradlew :brjs-sdk:build` or navigate to the 'brjs-sdk' directory and run `../gradlew build`.
+ - The zip is then built and placed in 'brjs-sdk/build/distributions'
  - **The build is changing a lot at the moment, so this may change in the future**
 
 ## Troubleshooting
