@@ -2,12 +2,18 @@
 
 ## General Usage
 - We use GitHub issues for issue tracking
-- To track **sizings** and **priority** we use labels associated with issues. For sizings we label issues with S-X (X being the size) and priority low, medium & high.
+- To track **sizings** and **priority** we use labels associated with issues. For sizings we label issues with `size X` (X being the size) and for priority `low-priority`, `medium-priority` & `high-priority`.
 - To track issues relating to a **high level feature**, or area of the code base we also use tags, e.g. bundlers and/or core for bundler related issues.
 - Issues should either be **features**, **bugs**, or **improvements**. We should try not to split features up in to too many smaller issues since it makes it difficult to track when the feature is done (people may watch a single issue). 
  - If features are small enough we use the same issue as a tech task that needs to be done
  - If features are much larger we split it into several tech tasks and add the list of sub-issues to the parent’s description.
 - Labels are also use to identify issues that aren’t valid, feature requests, bugs etc.
+
+### Sprint Board
+- We use [Huboard](https://huboard.com/BladeRunnerJS/brjs) as a sprint board. This uses metadata on issues to work out what column things should be in.
+- The labels starting with `X - ` (e.g. `2 - Dev`) are all labels for Huboard columns.
+- Issues in the current 'sprint' should be assigned the `1 - Planned`, all other issues that are not currently being worked on should be labeled `0 - Backlog`.
+- The various other labels can be used to detirmine the status of the issue during the current sprint.
 
 ## Milestones
 - Milestones represent both **sprints** and when **features are complete** - we should try to complete a feature in a sprint, if we can’t its probably too big and should be broken down.
