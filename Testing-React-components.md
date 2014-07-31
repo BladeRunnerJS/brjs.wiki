@@ -1,4 +1,6 @@
-Whereas properly designed presenter components are very easy to create business-level acceptance tests for (since they have a logical model of the view that can be tested against), React components have no in-built mechanism to make testing easier. React's in-built `React.addons.TestUtils` class provides helper methods for testing against the virtual DOM, but not a logical view of the component.
+## Introduction
+
+Whereas properly designed _presenter_ components are very easy to create business-level acceptance tests for (since they have a logical model of the view that can be tested against), React components have no in-built mechanism to make testing easier. React's in-built `React.addons.TestUtils` class provides helper methods for testing against the virtual DOM, but not a logical view of the component.
 
 The Jest library, that Facebook recommend for testing React components, is essentially Jasmine with some added smarts, but is inappropriate for a number of reasons:
 
@@ -9,6 +11,8 @@ The Jest library, that Facebook recommend for testing React components, is essen
     2. Incorrectly guesses which parts of the application we have well defined contractual relationships with, instead of requiring these to be explicitly defined as 'services', etc.
     3. The mocks it produces may fail the `topiarist.isA()` check?
   4. While problems \#2 and \#3 can be solved using `jest.autoMockOff()`, it's then not clear what gain over just using Jasmine.
+
+## BladeRunnerJS Java Testing Style
 
 Instead, I'd like to recommend the testing mechanism employed for BRJS as being a good candidate for doing business level tests, without the inconvenience of verifier-style fixtures, and without framework code obscuring what the tests are actually doing.
 
@@ -39,6 +43,11 @@ The only glue code / framework code necessary is for the `given()`, `when()`, `t
 
 For the BladeRunnerJS Java tests, we're currently using the option 4.
 
+## Making it work in JavaScript
+
 With JavaScript, since there is no typing, it's not even possible to overload the same method (e.g. `given()`) multiple times based on the various types that might be received, and we are instead forced to do that checking internally using an `instanceof` check. This necessarily prevents us from having a rich content-assist experience, without even taking into account all the other problems of achieving this with JavaScript.
 
 TypeScript however, does allow [function overloading](http://www.typescriptlang.org/Handbook#functions-overloads), but it does it the JavaScript way, where only one method using `instanceof` is written, but where additional type declarations can proceed the method so that the compiler understands what type will come back based on the input types. This is perfect since it could potentially allow a build that doesn't rely on generated code to work, but where the build could generate the additional typing info to improve the IDE experience if desired.
+
+## Comments Please
+You can comment on this wiki page using issue [https://github.com/BladeRunnerJS/brjs/issues/876](#876).
