@@ -23,8 +23,15 @@ To achieve this, we are proposing the following Gradle project structure:
   * Makes it easier for other developers to see how to write them.
   * The user's help command won't get bombarded with stuff they don't need to see.
   * They can have their own documentation and issues, etc.
-  * They can be linked to our main project using git subtrees so these plug-ins are kept up to date as we re-factor.
+
+## contrib plug-ins
+Optional plug-ins can become contrib plug-ins, where we take ownership of the github project, but leave them as external projects on the basis that it's cheaper not to integrate them, and that they may not adhere to our coding practices, or be adequately tested. Although we're happy to maintain contrib plug-ins as we re-factor our interfaces, we'll won't make the same guarantees about the quality of contrib plug-ins.
+
+The advantages of contrib plug-ins are:
+
   * Previous releases of these plug-ins can also be used for backwards compatibility testing.
+  * They can be linked to our main project using git subtrees so these plug-ins are kept up to date as we re-factor.
+
 
 ## Website for discovery
 
