@@ -4,7 +4,9 @@ As part of updating to use the latest version of [jsdoc3](https://github.com/jsd
 
 We could have done this by creating a subtree that pointed to a specific version of the original project, but since we have integration changes we need to make anyway, I instead created a [brjs](https://github.com/BladeRunnerJS/jsdoc/tree/brjs) branch in our fork of the project, which can be manually merged into when we want to upgrade to a later version, and which includes the integration changes we need for BladeRunnerJS to make use of jsdoc3.
 
-Anyway, here are some details on the commands I used to both create the subtree, and later update it to use the latest changes within the `brjs` branch. To make the subsequent commands shorter:
+Anyway, here are some details on the commands I used to both create the subtree, and later update it to use the latest changes within the `brjs` branch.
+
+To make the subsequent commands shorter type:
 
 ``` 
 git remote add jsdoc-brjs git@github.com:BladeRunnerJS/jsdoc.git
@@ -13,12 +15,20 @@ git remote add jsdoc-brjs git@github.com:BladeRunnerJS/jsdoc.git
 To create the initial subtree:
 
 ```
-git subtree add --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit jsdoc-brjs brjs --squash
+git subtree add --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit --squash jsdoc-brjs brjs
 ```
 
-To update the subtree to use the latest version of the `brjs` branch:
+To push all outstanding sub-tree commits upstream:
+
+```
+git subtree push --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit jsdoc-brjs brjs
+```
+
+To pull all outstanding sub-tree commits downstream:
 
 ```
 git fetch jsdoc-brjs brjs
-git subtree pull --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit jsdoc-brjs brjs --squash
+git subtree pull --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit --squash jsdoc-brjs brjs
 ```
+
+As we have a fork of 'jsdoc3' we can control when new upstream changes arrive, since they must manually be merged from the original 'jsdoc3' project. This allows developers to avoid there ever being upstream changes available at the same time there are still outstanding downstream changes destined to be pushed upstream. By doing this, we avoid the need to perform sub-tree merges.
