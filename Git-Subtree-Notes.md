@@ -24,6 +24,9 @@ To push all outstanding sub-tree commits upstream:
 git subtree push --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit jsdoc-brjs brjs
 ```
 
+**Note:**
+> You should only push directly to the 'brjs' branch if these changes aren't going to be shared even further upstream. Otherwise, you should push changes to a feature branch that we can use to do a pull-request on the 'jsdoc3' project, which can then subsequently be merged into the 'brjs' branch.
+
 To pull all outstanding sub-tree commits downstream:
 
 ```
@@ -31,4 +34,5 @@ git fetch jsdoc-brjs brjs
 git subtree pull --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit --squash jsdoc-brjs brjs
 ```
 
-As we have a fork of 'jsdoc3' we can control when new upstream changes arrive, since they must manually be merged from the original 'jsdoc3' project. This allows developers to avoid there ever being upstream changes available at the same time there are still outstanding downstream changes destined to be pushed upstream. By doing this, we avoid the need to perform sub-tree merges.
+**Note:**
+> As we have a fork of 'jsdoc3' we can control when new upstream changes arrive, since they must manually be merged from the original 'jsdoc3' project. This allows developers to avoid there ever being upstream changes available at the same time there are still outstanding downstream changes destined to be pushed upstream. By doing this, we avoid the need to perform sub-tree merges.
