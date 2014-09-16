@@ -74,9 +74,15 @@ What happens when the `BundlableNode.getBundleSet()` method is invoked depends o
 
 # Trie
 
-A number of plug-ins make use of the `Trie` and `TrieFactory` utilities, that allow implicit dependencies (dependencies that are not explicitly defined using `require()`, etc) to be found within file content those plug-ins scan. The `Trie` class itself is generic, and does the real work, whereas the `TrieFactory` is used to share `Trie` instances that are common to an `AssetContainer`.
+A number of plug-ins make use of the `Trie` and `TrieFactory` utilities, that allow implicit dependencies (dependencies that are not explicitly defined using `require()`, etc) to be efficiently found within file content those plug-ins scan. The `Trie` class itself is generic, and does the real work, whereas the `TrieFactory` is used to share `Trie` instances that are common to an `AssetContainer`.
 
-The `Trie` and `TrieFactory` code is available here:
+Whereas a map (e.g. `Map<String, Book>`) allows books to be efficiently retrieved using a key of type `String`, the trie (e.g. `Trie<Book>`) allows references to books to be efficiently discovered while scanning arbitrary text content.
+
+More information on tries can be found here:
+
+  * http://en.wikipedia.org/wiki/Trie
+
+and the `Trie` and `TrieFactory` code is available here:
 
   * [`org.bladerunnerjs.utility.trie.Trie`](https://github.com/BladeRunnerJS/brjs/blob/master/brjs-core/src/main/java/org/bladerunnerjs/utility/trie/Trie.java)
   * [`org.bladerunnerjs.utility.trie.TrieFactory`](https://github.com/BladeRunnerJS/brjs/blob/master/brjs-core/src/main/java/org/bladerunnerjs/utility/trie/TrieFactory.java)
