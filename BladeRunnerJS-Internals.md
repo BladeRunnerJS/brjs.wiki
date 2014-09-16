@@ -48,9 +48,10 @@ The `MemoizedValue` class makes use of the `BRJS.getFileInfo()` method, which in
   * `PessimisticFileModificationService` (used within the majority of tests where we want changes to the file system to be picked up immediately)
   * `OptimisticFileModificationService` (used within a few tests where we don't want file system changes to be picked up)
 
-The `FileModificationService` interface is here:
+The `FileModificationService` interface, and corresponding `FileModificationInfo` interface, are here:
 
   * [`org.bladerunnerjs.utility.filemodification.FileModificationService`](https://github.com/BladeRunnerJS/brjs/blob/master/brjs-core/src/main/java/org/bladerunnerjs/utility/filemodification/FileModificationService.java)
+  * [`org.bladerunnerjs.utility.filemodification.FileModificationInfo`](https://github.com/BladeRunnerJS/brjs/blob/master/brjs-core/src/main/java/org/bladerunnerjs/utility/filemodification/FileModificationInfo.java)
 
 # Bundling
 
