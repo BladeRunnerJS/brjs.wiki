@@ -12,11 +12,16 @@ To make the subsequent commands shorter type:
 git remote add jsdoc-brjs git@github.com:BladeRunnerJS/jsdoc.git
 ```
 
+More generically this is `git remote add <remote-name> <remote-url>`
+
 To create the initial subtree:
 
 ```
 git subtree add --prefix=brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-toolkit --squash jsdoc-brjs brjs
 ```
+
+More generically: `git subtree add --prefix=<path-to-subtree-root> --squash <remote-name> <remote-branch>
+`
 
 To push all outstanding sub-tree commits upstream:
 
