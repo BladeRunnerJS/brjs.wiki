@@ -1,3 +1,5 @@
+NOTE: This is currently being refactored. See https://github.com/BladeRunnerJS/brjs/wiki/Memoized-Value-refactor-proposal
+
 Although the object-oriented model within BladeRunnerJS has been hugely beneficial compared to what we had in BladeRunner, it is, by default, detrimental to performance since the same operations are performed time and time again, requiring expensive disk I/O to be repeated unnecessarily. If each class were to memoize the computed values they were responsible for creating, then the performance would be significantly better than what we had in BladeRunner, since disk I/O would only limited to cases where the underlying files had actually changed.
 
 Unfortunately there are a number of reasons why doing this is problematic:
