@@ -2,7 +2,9 @@
 
 ## Differences from CommonJs
 
-BladeRunnerJS is broadly CommonJs compliant, but with some notable additions:
+BladeRunnerJS is broadly CommonJs compliant, but with some notable additions and one incompatible difference.
+
+The additions:
 
   1. It supports Node.js style `module.exports` assignments, making it easier to work with modules that export only a single item.
   2. It includes circular dependency detection code that provide the developer a descriptive error message when invalid circular dependencies are created, rather than leaving the developer to debug the cause of the problem.
@@ -15,7 +17,7 @@ BladeRunnerJS is broadly CommonJs compliant, but with some notable additions:
         us change the order that these modules are first actualized, enabling us to avoid circular dependency issues
         that end-developers would otherwise have to work around.
 
-Plus one incompatible difference:
+The one incompatible difference:
 
   1. Although the circular dependency detection code is wholly beneficial for Node.js style modules, for pure CommonJs modules it can lead to circular dependency errors being incorrectly thrown for code that would otherwise be valid.
 
@@ -30,7 +32,7 @@ The decision to relax strict adherence to the CommonJs specification was taken f
 
 ## Fixing CommonJs Style Circular Dependencies
 
-Provided that items within imported modules aren't de-referenced until _use-time_, it's impossible for CommonJs programs to have circular dependency issues when run in a CommonJs compliant system. In BladeRunnerJS, however, it is possible to experience a circular dependency error even when this is the case.
+Provided items within imported modules aren't de-referenced until _use-time_, it's impossible for CommonJs programs to have circular dependency issues when run in a CommonJs compliant system. In BladeRunnerJS, however, it is possible to experience a circular dependency error even when this is the case.
 
 For example, consider the following two CommonJs modules, 'ping':
 
