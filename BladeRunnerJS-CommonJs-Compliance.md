@@ -120,9 +120,9 @@ pkg.SubClass.prototype = Object.create(pkg.BaseClass.prototype);
 pkg.SubClass.prototype.constructor = pkg.SubClass;
 ```
 
-To make classes like this compatible with code-bases that also contain CommonJs modules, such classes must themselves be transpiled into a CommonJs module.
+To make classes like this compatible with code-bases that also contain CommonJs modules, such classes are automatically transpiled into CommonJs modules by BladeRunnerJS.
 
-For example, the class above would be transpiled into a CommonJs module that effectively looks like this:
+For example, the class above would be transpiled by BladeRunnerJS into a CommonJs module that _effectively_ looks like this:
 
 ```
 pkg.BaseClass = require('pkg/BaseClass');
