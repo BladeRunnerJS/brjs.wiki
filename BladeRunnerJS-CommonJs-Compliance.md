@@ -171,6 +171,6 @@ and a corresponding 'pkg/Singleton' module:
 pkg.Singleton = new pkg.SingletonClass();
 ```
 
-The _singleton-pattern_ is a good thing anyway since it makes singleton objects easier to unit test as it now becomes possible to construct new instances of the underlying class, but it also causes all dependencies to be handled correctly.
+This _singleton-pattern_ is a good thing anyway since it makes singleton objects easier to unit test as it now becomes possible to construct new instances of the underlying class, but it also causes all dependencies to be handled correctly.
 
-Curiously, the _singleton-pattern_ can only correctly solve the second NamespacedJs transpiler deficiency (inability to recognize method invocation) due to the presence of the first NamespacedJs transpiler deficiency (incorrect promotion of _use-time_ dependencies).
+Curiously, the _singleton-pattern_ can only correctly solve the second NamespacedJs transpiler deficiency (the inability to recognize method invocation) due to the presence of the first NamespacedJs transpiler deficiency (the incorrect promotion of _use-time_ dependencies).
