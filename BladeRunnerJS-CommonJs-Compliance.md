@@ -108,7 +108,7 @@ Unlike with pure CommonJs where there can be valid code that doesn't work on Bla
 
 ## Fixing NamespacedJs Style Circular Dependencies
 
-NamespacedJs style code pre-dates both AMD and CommonJs, and is another way preventing libraries from clashing with each other by having classes define themselves on a unique namespace, in much the same way as is done in Java and .NET.
+NamespacedJs style code pre-dates both AMD and CommonJs, and is another way of preventing libraries from clashing with each other by having classes define themselves on a unique namespace, in much the same way as is done in Java and .NET.
 
 Consider the following class for example:
 
