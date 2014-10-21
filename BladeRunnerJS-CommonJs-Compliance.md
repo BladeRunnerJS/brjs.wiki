@@ -30,7 +30,7 @@ The decision to relax strict adherence to the CommonJs specification was taken f
 
 ## Fixing CommonJs Style Circular Dependencies
 
-Provided items within imported modules aren't de-referenced until _use-time_, it's impossible for CommonJs programs to have circular dependency issues when run in a CommonJs compliant system. In BladeRunnerJS, however, it is possible to experience a circular dependency error even when this is the case.
+Provided that items within imported modules aren't de-referenced until _use-time_, it's impossible for CommonJs programs to have circular dependency issues when run in a CommonJs compliant system. In BladeRunnerJS, however, it is possible to experience a circular dependency error even when this is the case.
 
 For example, consider the following two CommonJs modules, 'ping':
 
