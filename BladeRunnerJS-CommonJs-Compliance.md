@@ -104,7 +104,7 @@ Node.js trades cast-iron circular-dependency support for single-export convenien
 
 Due to the idiomatic style libraries are written with Node.js, these latent errors don't pose any real risk since they can usually only be happened up on by the library's author, given that external access to a library is usually via an encapsulated module.
 
-Unlike with pure CommonJs where there can be valid code that doesn't work on BladeRunnerJS, any Node.js style code whose dependencies are correctly resolved when running on Node.js would also work correctly in BladeRunnerJS. However, for code that does have issues, BladeRunnerJS affords a much clearer error message.
+Unlike with pure CommonJs where there can be valid code that doesn't work on BladeRunnerJS, any Node.js style code whose dependencies are correctly resolved when running on Node.js would also work correctly in BladeRunnerJS. However, for code that does have issues, BladeRunnerJS affords much clearer error messages.
 
 ## Fixing NamespacedJs Style Circular Dependencies
 
