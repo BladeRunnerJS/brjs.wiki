@@ -8,13 +8,13 @@ The additions:
 
   1. It supports Node.js style `module.exports` assignments, making it easier to work with modules that export only a single item.
   2. It includes circular dependency detection code that provide the developer a descriptive error message when invalid circular dependencies are created, rather than leaving the developer to debug the cause of the problem.
-  3. It automatically globalizes the contents of all NamespacedJs modules; although NamespacedJs source modules automatically globalize their dependent source modules, there are a number of other advantages to doing this:
+  3. It automatically globalises the contents of all NamespacedJs modules; although NamespacedJs source modules automatically globalise their dependent source modules, there are a number of other advantages to doing this:
      1. It allows any aspect and workbench index pages to continue referring to these classes using their namespaced names.
      2. Some legacy NamespacedJs classes rely on being able to access all of the classes within a 'package', which
         `require()` doesn't support.
      3. For simplicity reasons, the NamespacedJs class to CommonJs module transpiler promotes all module dependencies
-        (including _use-time_ dependencies) to _define-time_ dependencies, and having a _globalization-block_ enables
-        us change the order that these modules are first actualized, enabling us to avoid circular dependency issues
+        (including _use-time_ dependencies) to _define-time_ dependencies, and having a _globalisation-block_ enables
+        us change the order that these modules are first actualised, enabling us to avoid circular dependency issues
         that end-developers would otherwise have to work around.
 
 The one incompatible difference:
@@ -100,9 +100,9 @@ It is for this reason that we clearly indicate the nature of all problematic cir
 
 ## Fixing Node.js Style Circular Dependencies
 
-Node.js trades cast-iron circular-dependency support for single-export convenience and tidier looking code. Node.js users often advocate moving `require()` statements after `module.exports` to deal with issues as they are encountered. However, unless this is done is consistently for all nodes in the circle, then latent errors will remain.
+Node.js trades cast-iron circular-dependency support for single-export convenience and tidier looking code. Node.js users often advocate moving `require()` statements after `module.exports` to deal with issues as they are encountered. However, unless this is done consistently for all nodes in the circle, then latent errors will remain.
 
-Due to the idiomatic style libraries are written with Node.js, these latent errors don't pose any real risk since they can usually only be happened up on by the library's author, given that external access to a library is usually via an encapsulated module.
+Due to the idiomatic style libraries are written in with Node.js, these latent errors don't pose any real risk since they can usually only be happened up on by the library's author, given that external access to a library is usually via an encapsulated module.
 
 Unlike with pure CommonJs where there can be valid code that doesn't work on BladeRunnerJS, any Node.js style code whose dependencies are correctly resolved when running on Node.js would also work correctly in BladeRunnerJS. However, for code that does have issues, BladeRunnerJS affords much clearer error messages.
 
@@ -142,7 +142,7 @@ pkg.subpkg.Class = require('pkg/subpkg/Class');
 
 One of the shortcomings of the NamespacedJs to CommonJs transpiler is that it promotes _use-time_ dependencies (for example `pkg/subpkg/Class`) into post-export _define-time_ dependencies. This means that dependencies that should never be able to create a circular dependency error could now cause such an error.
 
-To prevent this from actually occurring in practice, we include a _globalization-block_ that requires all modules in an order that prevents such errors.
+To prevent this from actually occurring in practice, we include a _globalisation-block_ that requires all modules in an order that prevents such errors.
 
 ### Singleton Pattern
 
@@ -173,4 +173,4 @@ pkg.Singleton = new pkg.SingletonClass();
 
 This _singleton-pattern_ is a good thing anyway since it makes singleton objects easier to unit test as it now becomes possible to construct new instances of the underlying class, but it also causes all dependencies to be handled correctly.
 
-Curiously, the _singleton-pattern_ can only correctly solve the second NamespacedJs transpiler deficiency (the inability to recognize method invocation) due to the presence of the first NamespacedJs transpiler deficiency (the incorrect promotion of _use-time_ dependencies).
+Curiously, the _singleton-pattern_ can only correctly solve the second NamespacedJs transpiler deficiency (the inability to recognise method invocation) due to the presence of the first NamespacedJs transpiler deficiency (the incorrect promotion of _use-time_ dependencies).
