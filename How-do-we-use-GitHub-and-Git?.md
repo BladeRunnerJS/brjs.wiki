@@ -12,8 +12,21 @@
 ### Sprint Board
 - We use [Huboard](https://huboard.com/BladeRunnerJS/brjs) as a sprint board. This uses metadata on issues to work out what column things should be in.
 - The labels starting with `X - ` (e.g. `2 - Dev`) are all labels for Huboard columns.
-- Issues in the current 'sprint' should be assigned the `1 - Planned`, all other issues that are not currently being worked on should be labeled `0 - Backlog`.
+
+#### Issues
+
+- Issues in the current 'sprint' should be assigned the `1 - Planned`, all other issues that are not currently being worked on should be labeled `0 - Backlog` (the backlog label is optional since Huboard displays all unlabled issues in the backlog anyway)
 - The various other labels can be used to detirmine the status of the issue during the current sprint.
+- Issues do not need dev reviwing since all code goes into the codebase via pull requests which are dev reviewed, the lifecyle of an issue is:
+  - raised (backlog) -> planned -> dev -> ready for test -> test -> done
+
+#### Pull Requests
+
+- Pull requests should be raised for any new code
+- The description to give a high level overview of the changes (even if the commits and/or issue detail this) with a link to any relevant issues
+- The lifecyle of a pull request is:
+  - raised -> dev review -> ready for test -> test -> done
+
 
 ## Milestones
 - Milestones represent both **sprints** and when **features are complete** - we should try to complete a feature in a sprint, if we can’t its probably too big and should be broken down.
