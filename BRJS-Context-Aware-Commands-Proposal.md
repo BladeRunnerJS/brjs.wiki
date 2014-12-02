@@ -25,7 +25,7 @@ cd apps
 brjs create-app my-app
 cd my-app
 brjs create-blade b1
-brjs test ./blades/b1
+brjs test blades/b1
 ```
 
 There are several options we have here. In the examples below the `context` is the current node (`Aspect`, `BladeSet`, `BLade` etc.) from where the command is being executed.
