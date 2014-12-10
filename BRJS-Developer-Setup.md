@@ -80,6 +80,19 @@ To run BRJS from Eclipse:
  - The zip is then built and placed in 'brjs-sdk/build/distributions'
  - **The build is changing a lot at the moment, so this may change in the future**
 
+## Notes for Windows Users
+
+### Eclipse
+You will need to change your encoding to UTF-8, like so:
+Windows > Preferences > General > Content Types, set UTF-8 as the default encoding for all content types.
+
+### Git pull aborted: filename too long
+If you encounter this issue whhen doing a pull, you will need to enable the `longpaths` property in Git:
+Update to msysgit 1.9 (or later)
+Launch Git Bash
+Got to your Git repository which 'suffers' of long paths issue
+Enable long paths support with git config core.longpaths true
+
 ## Troubleshooting
 
 See the [Troubleshooting Guide](https://github.com/BladeRunnerJS/brjs/wiki/Troubleshooting)
