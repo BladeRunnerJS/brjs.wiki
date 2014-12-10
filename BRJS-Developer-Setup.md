@@ -87,7 +87,7 @@ You will need to change your encoding to UTF-8, like so:
 Windows > Preferences > General > Content Types, set UTF-8 as the default encoding for all content types.
 
 ### Git pull aborted: filename too long
-If you encounter this issue whhen doing a pull, you will need to enable the `longpaths` property in Git:
+If you encounter this issue when doing a pull, you will need to enable the `longpaths` property in Git:
 Update to msysgit 1.9 (or later)
 Launch Git Bash
 Got to your Git repository which 'suffers' of long paths issue
