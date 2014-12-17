@@ -37,4 +37,4 @@ Obviously though, we will need a spike to confirm that this approach can be made
 
 ## Other Issuess
 
-Asset location plug-ins are currently only able to create libraries for directories at known locations, whereas we'd need to be able create them at arbitrary locations. We will need to change our interfaces to provide this greater flexibility.
+Libraries aren't currently plug-able as the model dictates that libraries are the directories beneath 'BRJS_SDK/sdk/libs/javascript' and 'BRJS_SDK/apps/<app>/libs'. The asset-location plug-ins are then each given a chance to describe the asset locations within a particular library directory (`getAssetLocationDirectories()` and `getSeedAssetLocationDirectories()`), and can also work together with other plug-ins to provide these asset locations (`allowFurtherProcessing()`).
