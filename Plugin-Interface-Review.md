@@ -20,17 +20,23 @@ This interface has no methods other than those defined within `Plugin`, and is m
 
 ## The `TagHandlerPlugin` interface
 
-This interface mostly makes sense. The `getDependentContentPluginRequestPrefixes()` seems awkward though, particularly since there is already a `getGeneratedContentPaths()` method, so it would be good to see whether this can either be removed, renamed or merged with the other method. Another potential concern is that tag-handlers are presently only able to handle tags with attributes, and can't handle tags withs inner tags. This might easilly become a problem later, and could be solved by passing the tag text in the interface, but by providing a utility to convert to a map of attributes.
+This interface mostly makes sense. The `getDependentContentPluginRequestPrefixes()` seems awkward though, and as far as I can tell can be determined automatically from `getGeneratedContentPaths()`. Assuming this is the case, this method should be removed, and a utility method provided to calculate it instead, for example:
+
+```
+ContentPathPrefixLocator.getDependentContentPluginRequestPrefixes(List<String> contentPaths)
+```
+
+Another potential concern is that tag-handlers are presently only able to handle tags with attributes, and can't handle tags containing other tags. This might easily become a problem later, and could be solved by instead passing the tag contents as a string, and providing a utility to convert to a map of attributes where this is sufficient.
 
 
 ## The `ContentPlugin` interface
 
 This interface has a couple of dubious methods:
 
-  * `getCompositeGroupName()`, since it doesn't make sense for the fact that some content plug-ins use composition to need to be exposed though the interface.
-  * `getContentPathParser()`, since although this allows plug-ins to depend on other plug-ins in a less brittle way, it potentially reduces the longevity of the interface if there are some future content plug-in are discovered that can't parse their arguments using `ContentPathParser`.
+  * `getCompositeGroupName()` seems wrong since it breaks the _interface-segregation_ principle, given that not all plug-ins are composites.
+  * `getContentPathParser()` also seems wrong since it may limit longevity if we discover some future content plug-ins that can't parse their arguments using `ContentPathParser`, and in any case is awkward for plug-ins that don't have any complex parsing to perform.
 
-It probably makes sense to get rid of `getCompositeGroupName()` altogether, and to make `getContentPathParser()` an optional method for plug-ins that choose to implement a new `RoutableContentPlugin` interface.
+Two new interfaces could be created (e.g. `CompositeContentPlugin` and `RoutableContentPlugin`) that add these methods in for those that want to implement them.
 
 
 ## The `MinifierPlugin` interface
@@ -40,7 +46,7 @@ This interface is almost certainly incorrect, but can't be fixed until we try to
 
 ## The `AssetPlugin`, `AssetLocationPlugin` & `RequirePlugin` interfaces
 
-This `AssetPlugin` interface is very simple, and would make perfect sense if it didn't try to insist that there should be a one-to-one correspondence between asset-files and assets. `AssetLocationPlugin` on the other hand makes almost no sense, nor does it's sibling interface, `AssetLocation`. The number of awkward method on this interface necesarry so that it can appear that polymorphism is working correctly are strong clues that something is amiss.
+This `AssetPlugin` interface is very simple, and would make perfect sense if there really was always a one-to-one correspondence between asset-files and assets. `AssetLocationPlugin` on the other hand makes almost no sense, nor does it's sibling interface, `AssetLocation`. The number of awkward method on this interface necesarry so that it can appear that polymorphism is working correctly are strong clues that something is amiss.
 
 As it transpires, the `RequirePlugin` interface is only necesarry because `AssetPlugin` & `AssetLocationPlugin` are broken.
 
@@ -59,7 +65,8 @@ For this to work, we need _asset-discovery_ to become an iterative process that 
 Here's what the new `AssetPlugin` interface might look like:
 
 ```js
-discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix, List<Asset> implicitDependencies);
+discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix,
+    List<Asset> implicitDependencies);
 ```
 
 The first asset plug-in that provides a response when `dir` is the root _asset-container_ directory will be the _root_ asset plug-in for that container, and will be relied upon to allow further _asset-discovery_ to take place in locations the root plug-in identifies.
@@ -67,7 +74,8 @@ The first asset plug-in that provides a response when `dir` is the root _asset-c
 A helper utility will be made available that invokes the `discoverAssets()` methods on the individual plug-ins, for example:
 
 ```js
-AssetLocator.discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix, List<Asset> implicitDependencies);
+AssetLocator.discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix,
+    List<Asset> implicitDependencies);
 ```
 
-By having a `requirePrefix` parameter, the parent asset plug-in can control the structure of the discovered assets. By having an `implicitDependencies` parameter, the parent asset plug-in can force assets to depend on logical _asset-locations_, when that makes sense.
+By having a `requirePrefix` parameter, the model can enforce a namsespace within an asset-container, and parent asset plug-ins can control the structure of the discovered assets. By having an `implicitDependencies` parameter, parent asset plug-ins can force assets to depend on logical _asset-locations_, when that makes sense.
