@@ -10,7 +10,7 @@ This is a good, solid interface. There have been some objections as to the way i
   1. It requires that `ArgsParsingCommandPlugin` is extended, yet this may not be immediately obvious to people, or may feel like something that isn't properly supported.
   2. It requires developers to use the [JSAP](http://www.martiansoftware.com/jsap/) library, which is poorly documented and doesn't have a fluent interface, even though that would feel more natural.
 
-At a minimum, it would make sense to make a very big mention of `ArgsParsingCommandPlugin` in the `CommandPlugin` docs, and to provide examples of the three types of argument you can document with JSAP, to make up for it's documentation. It might also make sense to rename `ArgsParsingCommandPlugin` to `JSAPPlugin` or `JSAPArgsParsingCommandPlugin`, to make it more obvious that it's reliant on a particular library.
+At a minimum, it would make sense to make a very big mention of `ArgsParsingCommandPlugin` in the `CommandPlugin` docs, and to provide examples of the three types of argument you can document with JSAP, to make up for it's documentation. It might also make sense to rename `ArgsParsingCommandPlugin` to `JSAPCommandPlugin` or `JSAPArgsParsingCommandPlugin`, to make it more obvious that it's reliant on a particular library.
 
 
 ## The `ModelObserverPlugin` interface
