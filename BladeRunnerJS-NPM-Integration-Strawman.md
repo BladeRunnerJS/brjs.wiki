@@ -10,6 +10,10 @@ It should also be possible to distribute SDK libraries as NPM modules, and to de
 
 Although we originally imagined that we'd be able to have a mix and match approach, where libraries of all types can co-depend on each other, it's become clear that this approach won't be possible since NPM's installation algorithm can only function correctly when it's able to interpret the _semver_ information for all dependencies. Therefore, although BRJS libraries will be able to depend on NPM modules, NPM modules won't be able to depend on BRJS libraries.
 
+Now, it would be possible to create a `brjs.require()` method that allows modules bundled by BRJS to be required, but this would be a bad idea since it would lead to backwards compatibility issues every time a library was migrated to NPM.
+
+Instead, if `brjs.require()` allowed assets available using the plug-in syntax to be resolved (e.g. HTML templates, I18N tokens & services, etc), then it would become possible to develop multi-asset libraries within NPM in a safe way, since multi-asset resources will never be made available natively within NPM. It's also possible that [6to5ify](https://github.com/6to5/6to5ify) could allow the standard ES6 import syntax to be used to import assets from BRJS using plug-in style require-paths.
+
 
 ## Depending on Node.js
 
