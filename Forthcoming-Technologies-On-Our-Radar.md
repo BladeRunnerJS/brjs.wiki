@@ -42,6 +42,12 @@ It may not make sense to make use of ES6 features that aren't natively supported
 [Karma](http://karma-runner.github.io/) makes it possible to reliably and performantly run unit tests within real browsers.
 
 
+## React
+
+[React](http://facebook.github.io/react/) is interesting because it betters the MV* frameworks by being much simpler to reason about (due to having one-way bindings), by having [much better performance](http://www.webpagetest.org/video/compare.php?tests=141120_RG_14H8,141120_A7_14H9,141120_VR_14HA,141120_76_14HB,141120_4B_14HC,141120_6E_14HD,141120_RX_14HE,141120_NF_14HF,141120_WZ_14HG), and by using a virtual DOM so that tests can be run in Node.Js rather than a browser.
+
+React is worth committing to as it will continue to be popular even if web components become completely dominant (it will continue to be useful for developing complex web components) but will just as likely be the way people develop applications even after web components come along, in the case where they are mainly used for things like Google Maps integration, etc.
+
 
 ## Technologies we should be using in the future
 
