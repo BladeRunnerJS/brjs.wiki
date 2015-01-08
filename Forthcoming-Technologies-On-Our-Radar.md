@@ -49,6 +49,22 @@ It may not make sense to make use of ES6 features that aren't natively supported
 React is worth committing to as it will continue to be popular even if web components become completely dominant (it will continue to be useful for developing complex web components) but will just as likely be the way people develop applications even after web components come along, in the case where they are mainly used for things like Google Maps integration, etc.
 
 
+### Less or Sass
+
+Since CSS will continue to be an asset managed by BRJS, and can not be handled separately within new NPM libraries, any CSS processor will need to be integrated with BRJS. The two strongest contenders are:
+
+  * [Less](http://lesscss.org/), as it can be run in Rhino so it works for everyone, but will work much faster if Node.Js is installed and we can use that.
+  * [Sass](http://sass-lang.com/), since it has a C++ port called [LibSass](http://libsass.org/) that is finally [reaching](https://github.com/sass/libsass/releases) [parity](https://github.com/sass/libsass/wiki/The-LibSass-Compatibility-Plan) with the Ruby version.
+
+Here are some performance benchmarks for processing a 200K CSS file with these pre-processors:
+
+  * LibSass (0.2s)
+  * Less in Node.Js (0.5s)
+  * Less in Rhino (~1.5s)
+
+Both of these libraries _could_ meet our needs, but the _unified-theming_ initiative within CaplinTrader should help identify if either of these is strongly preferable.
+
+
 ## Technologies we should be using in the future
 
 ### ES6 Modules
