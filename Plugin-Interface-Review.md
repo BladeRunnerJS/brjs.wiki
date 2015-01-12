@@ -65,8 +65,8 @@ The first problem can solved by getting rid of the concept of _asset-locations_,
 The second and third problems can be solved by allowing all assets within a directory to be discovered by _asset-plugins_. Finally, the fourth problem disappears as a result of the previous two amendments, causing us to end up with a single new `AssetPlugin` interface to replace the current three interfaces:
 
 ```
-discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix,
-    List<Asset> implicitDependencies);
+void discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix,
+    List<Asset> implicitDependencies, AssetDiscoveryInitiator assetDiscoveryInitiator);
 ```
 
 With this new interface, asset discovery now looks like this:
@@ -75,4 +75,11 @@ With this new interface, asset discovery now looks like this:
   2. The various `AssetPlugin` instances are free to define any discovered assets within the root _asset-container_ directory, **and** to cause a new round of discovery to occur within any discovered _asset-directories_.
   3. Step 2 repeats until all discovery ceases.
 
-New rounds of discovery will be triggered with the help of a utility class with the same interface as `AssetPlugin`, and which invokes the `discoverAssets()` methods on the individual plug-ins for the given directory. By having `requirePrefix` and `implicitDependencies` parameters, the namespace and implicit dependencies of any newly discovered assets can be controlled.
+New rounds of discovery will be triggered with the help of the `AssetDiscoveryInitiator` class, itself having a similar interface to `AssetPlugin`:
+
+```
+void registerAsset(Asset asset);
+void discoverFurtherAssets(MemoizedFile dir, String requirePrefix, List<String> implicitDependencies);
+```
+
+By having `requirePrefix` and `implicitDependencies` parameters, the namespace and implicit dependencies of any newly discovered assets can be controlled. Additionally, the `AssetDiscoveryInitiator` class will ensure that asset directories are not traversed multiple times, and that assets can only be registered once.
