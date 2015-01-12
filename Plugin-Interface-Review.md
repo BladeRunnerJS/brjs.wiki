@@ -44,38 +44,35 @@ Two new interfaces could be created (e.g. `CompositeContentPlugin` and `Routable
 This interface is almost certainly incorrect, but can't be fixed until we try to add source-map support to BladeRunnerJS. Since that isn't an immediate concern for us, the interface should probably be marked as _beta_ or _unstable_ so that we can feel free to change it later, post 1.0.
 
 
-## The `AssetPlugin`, `AssetLocationPlugin` & `RequirePlugin` interfaces
+## The Asset plug-in interfaces (`AssetPlugin`, `AssetLocationPlugin` & `RequirePlugin`)
 
-This `AssetPlugin` interface is very simple, and would make perfect sense if there really was always a one-to-one correspondence between asset-files and assets. `AssetLocationPlugin` on the other hand makes almost no sense, nor does it's sibling interface, `AssetLocation`. The number of awkward method on this interface necesarry so that it can appear that polymorphism is working correctly are strong clues that something is amiss.
+At present, _asset-discovery_ happens like this:
 
-As it transpires, the `RequirePlugin` interface is only necesarry because `AssetPlugin` & `AssetLocationPlugin` are broken.
+  1. The model discovers the _asset-containers_ (e.g. _libraries_, _aspects_, _blades_, _bladesets_, etc).
+  2. The various `AssetLocationPlugin` instances are given the chance to _describe_ the set of _asset-locations_ within an _asset-container_, or to augment the set of  _asset-locations_ described by some other `AssetLocationPlugin` instance.
+  3. The various `AssetPlugin` instances are given the chance to create _assets_ for the various files within each _asset-location_.
+  4. If a _linked-asset_ depends on a plug-in style require-path, for which a `RequirePlugin` exists, then the `RequirePlugin` is given the opportunity of creating an _asset_ for that _require-path_.
 
-### A Better `AssetPlugin`
+There a number of problems with the current arrangement:
 
-The model currently makes available implementations of `AssetContainer` for the things it knows about, and while the `AssetContainer` interface is ever so slightly akward, it's good enough, and provides a solid enough scaffolding for asset discovery to then take place. The `AssetLocation` interface however is flawed, and a broken abstraction, since it means subtly different things to different plug-ins.
+  1. The `AssetLocation` interface is a bad abstraction that can only barely be made to work for the three `AssetLocationPlugin` implementations we have so far.
+  2. The `AssetPlugin` interface requires there be a one-to-one correspondence between files and logical assets, which isn't always the case.
+  3. The `RequirePlugin` inteface only exists, and has to allow on-demand asset discovery because, the `AssetPlugin` interface is incorrect.
+  4. We now require three separate plug-in interfaces just to perform the asset-discovery dance.
 
-Instead, given that asset-locations can be modelled as source modules, it makes more sense to model everything with the _asset-graph_ building blocks we already have:
+The first problem can solved by getting rid of the concept of _asset-locations_, and instead using _source-modules_ to model them in cases where they are needed; whereas the `AssetLocation` interface isn't quite right for any of our use cases, _source-modules_ provide a much more flexible way of dividing up the asset discovery space, and describing the graph of dependencies for assets within those spaces.
 
-  * `Asset`
-  * `LinkedAsset`
-  * `SourceModule`
+The second and third problems can be solved by allowing all assets within a directory to be discovered by _asset-plugins_. Finally, the fourth problem disappears as a result of the previous two amendments, causing us to end up with a single new `AssetPlugin` interface to replace the current three interfaces:
 
-For this to work, we need _asset-discovery_ to become an iterative process that can be directed by asset plug-ins that have already _recognized_ some top-level or higher-level structures; the logical _asset-locations_ in effect. This iterative asset-discovery mechanism will remove the need for the old `AssetLocationPlugin` and `RequirePlugin` interfaces.
-
-Here's what the new `AssetPlugin` interface might look like:
-
-```js
+```
 discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix,
     List<Asset> implicitDependencies);
 ```
 
-The first asset plug-in that provides a response when `dir` is the root _asset-container_ directory will be the _root_ asset plug-in for that container, and will be relied upon to allow further _asset-discovery_ to take place in locations the root plug-in identifies.
+With this new interface, asset discovery now looks like this:
 
-A helper utility will be made available that invokes the `discoverAssets()` methods on the individual plug-ins, for example:
+  1. The model discovers the _asset-containers_ (e.g. _libraries_, _aspects_, _blades_, _bladesets_, etc).
+  2. The various `AssetPlugin` instances are free to define any discovered assets within the root _asset-container_ directory, **and** to cause a new round of discovery to occur within any discovered _asset-directories_.
+  3. Step 2 repeats until all discovery ceases.
 
-```js
-AssetLocator.discoverAssets(AssetContainer assetContainer, MemoizedFile dir, String requirePrefix,
-    List<Asset> implicitDependencies);
-```
-
-By having a `requirePrefix` parameter, the model can enforce a namsespace within an asset-container, and parent asset plug-ins can control the structure of the discovered assets. By having an `implicitDependencies` parameter, parent asset plug-ins can force assets to depend on logical _asset-locations_, when that makes sense.
+New rounds of discovery will be triggered with the help of a utility class with the same interface as `AssetPlugin`, and which invokes the `discoverAssets()` methods on the individual plug-ins for the given directory. By having `requirePrefix` and `implicitDependencies` parameters, the namespace and implicit dependencies of any newly discovered assets can be controlled.
