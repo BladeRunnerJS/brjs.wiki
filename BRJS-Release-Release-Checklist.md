@@ -1,0 +1,11 @@
+- [ ] Create a GitHub milestone with the same name as the release (e.g. `1.1.2`
+- [ ] Assign all issues and pull requests that make up this release to the release milestone.
+- [ ] Remove all Huboard (`X - ABCDE`) labels
+- [ ] Make sure all issues are closed and have the correct labels (`bug`, `feature` etc.)
+- [ ] Create the release note files, ensuring the release JSON has the correct milestone
+- [ ] Merge from `develop` (or the relevant release branch) into master
+- [ ] Create an annotated tag for the new release in the format v`VERSION` (e.g. `v0.14`) and push this to GitHub
+- [ ] Trigger the release stage in Go which will build the GitHub release
+- [ ] Sanity check the GitHub release page
+- [ ] Upload the new version of the [API docs](//github.com/BladeRunnerJS/brjs-api-docs) and update the 'latest' symlink
+- [ ] Close the milestone
