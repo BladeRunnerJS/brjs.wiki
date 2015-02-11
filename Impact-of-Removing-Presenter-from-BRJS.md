@@ -1,7 +1,7 @@
 # Dependent on Presenter
 * `br-component` - may be removed 
 * `br-test` - ???
-* `br-viewhandler-tests_NODIST`
+* `br-viewhandler-tests_NODIST` - ???
 * `br/resources/aliasDefinitions` - we can just remove the Presenter-related aliases
 * `presenter-formatter-tests_NODIST` - may be removed
 * `presenter-knockout` - ???
