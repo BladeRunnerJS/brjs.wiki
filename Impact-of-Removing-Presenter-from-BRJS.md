@@ -1,18 +1,16 @@
 # Dependent on Presenter
-* `br-component`
-* `br-i18n`
-* `br-test`
+* `br-component` - may be removed 
+* `br-test` - ???
 * `br-viewhandler-tests_NODIST`
-* br/resources/aliasDefinitions ???
-* `presenter-formatter-tests_NODIST`
-* `presenter-knockout`
-* Dashboard
-* aliasdefinitions ??? brjs-sdk/workspace/sdk/libs/javascript/br/resources/aliasDefinitions.xml 
-* brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-conf.json 
-* brjs-sdk/workspace/sdk/libs/javascript/br-test/src/br/test/ns/Utils.js 
+* `br/resources/aliasDefinitions` - we can just remove the Presenter-related aliases
+* `presenter-formatter-tests_NODIST` - may be removed
+* `presenter-knockout` - ???
+* Dashboard - may be replaced with Knockout
+* `brjs-sdk/build-resources/includes/sdk/jsdoc-toolkit-resources/jsdoc-conf.json` - may be removed from the `exclude` list
 
 # Other libraries to be removed
 * `br-component`
+* `presenter-knockout`
 
 ## Dependent on Component
 * `br-knockout`
