@@ -1,4 +1,4 @@
-If you'd like to debug BRJS using the FXTrader app within CaplinTrader, you can do so by cloning the CaplinTrader repository, then running these commands from within the BRJS repository:
+If you'd like to debug BRJS using the FXTrader app within CaplinTrader, you can do so by cloning the CaplinTrader repository. Run a `gradlew assemble` from your CT folder and then run these commands from within the BRJS repository:
 
 ``` bash
 cd brjs-sdk/workspace
@@ -50,3 +50,14 @@ if [ `grep -c "caplin-bootstrap" sdk/libs/javascript/br-bootstrap/thirdparty-lib
 fi
 
 ``` 
+
+From your sdk folder, run a `brjs help` command to generate the CT-specific `conf` files. If the files `bundleConfig.xml` and `users.properties` have not been created in `brjs-sdk/conf`, copy them manually from `ct-core/sdk/templates/brjs-template/conf`. 
+
+Make sure that the content of the `users.properties` matches the following:
+
+``` 
+# usernames and passwords for the built in Jetty server
+# format is: <username>
+user: password,user
+user1@caplin.com: password,user
+```
