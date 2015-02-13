@@ -61,3 +61,24 @@ Make sure that the content of the `users.properties` matches the following:
 user: password,user
 user1@caplin.com: password,user
 ```
+
+Afterwards add the following to the `web.xml` of your newly created `fxtrader` app:
+
+```
+<security-constraint>
+    <web-resource-collection>
+        <web-resource-name>Application</web-resource-name>
+        <url-pattern>/*</url-pattern>
+    </web-resource-collection>
+    <auth-constraint>
+        <role-name>user</role-name>
+    </auth-constraint>
+</security-constraint>
+
+<security-constraint>
+    <web-resource-collection>
+        <web-resource-name>Login Section</web-resource-name>
+        <url-pattern>/login/*</url-pattern>
+    </web-resource-collection>
+</security-constraint>
+```
