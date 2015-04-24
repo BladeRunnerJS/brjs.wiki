@@ -39,19 +39,18 @@ fi
 
 
 # Copy the app:
-mkdir -p apps
-rm -rf apps/*
-cp -a $CT/ct-core/apps/fxtrader apps
+rm -rf brjs-apps/*
+cp -a $CT/ct-core/apps/fxtrader brjs-apps
 
-if [ ! -d "apps/fxtrader/WEB-INF/lib" ]; then
-    echo "Could not locate the 'libs' directory for the imported fxtrader app at 'apps/fxtrader/WEB-INF/lib'";
+if [ ! -d "brjs-apps/fxtrader/WEB-INF/lib" ]; then
+    echo "Could not locate the 'libs' directory for the imported fxtrader app at 'brjs-apps/fxtrader/WEB-INF/lib'";
     echo "";
     exit;
 fi
 
 # Replace the servlet jar in 'WEB-INF/lib':
-rm apps/fxtrader/WEB-INF/lib/brjs-servlet-*
-cp sdk/libs/java/application/brjs-servlet-* apps/fxtrader/WEB-INF/lib
+rm brjs-apps/fxtrader/WEB-INF/lib/brjs-servlet-*
+cp sdk/libs/java/application/brjs-servlet-* brjs-apps/fxtrader/WEB-INF/lib
 
 # Copy the JavaScript libraries:
 cp -a $CT/ct-core/sdk/libs/javascript/{ct-*,caplin-*,sljs*,highstock} sdk/libs/javascript/
