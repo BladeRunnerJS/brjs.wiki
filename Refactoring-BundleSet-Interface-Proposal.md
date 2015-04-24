@@ -30,3 +30,15 @@ My suggestions would be the following:
 1. Adding a method for retrieving all assets no matter the prefix, while maintaining the method requiring a prefix parameter.
 2. Reduce the number of functions that retrieve different types of assets. For example, for the last function, `getSourceModules`, the function returns a `List<SourceModule>`. Since `SourceModule` extends `LinkedAsset`, which in turn extends `Asset`, couldn't we instead use the same method for retrieving these Assets and then checking what subclass they belong to?
   
+
+# A proposed new interface
+
+``
+public BundlableNode bundlableNode();
+
+public List<LinkedAsset> seedAssets();
+
+public List<Asset> assets(String... prefixes);
+
+public <AT extends Asset> List<AT> List<? extends AT> assets(List<String> prefixes, List<Class<? extends AT>> assetTypes);
+```
