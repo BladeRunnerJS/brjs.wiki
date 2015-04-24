@@ -33,7 +33,7 @@ My suggestions would be the following:
 
 # A proposed new interface
 
-``
+```
 public BundlableNode bundlableNode();
 
 public List<LinkedAsset> seedAssets();
