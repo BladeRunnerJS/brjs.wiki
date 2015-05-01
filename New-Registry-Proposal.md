@@ -4,7 +4,7 @@ There are a number of deficiencies with the current service registry (as of BRJS
 
   1. It doesn't allow services to be provided asynchronously.
   1. It has two distinct ways of creating services (lazy automatic creation for zero-arg constructors and explicit injection for non zero-arg constructors) and these two mechanisms don't always play nicely together, leading to bootstrapping issues.
-  1. It uses `require()` as a seam for service provision, making it somewhat incompatible with the forthcoming ES6 modules system &mdash; ES6 modules are cached permanently so if we started using it you wouldn't be able to dynamically change a concrete service for a single test within a suite.
+  1. `require()` is used to invoke `ServiceRegistry.get()` behind the scenes, which may make it incompatible with ES2016 modules (where modules are permanently cached), assuming ES2016 doesn't end up inheriting the `System.set()` method that the polyfills have.
 
 ## Declarative Vs Programmatic IoC
 
