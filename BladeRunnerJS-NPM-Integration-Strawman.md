@@ -4,7 +4,7 @@ We'd like BladeRunnerJS developers to be able to make use of the huge number of 
 
 ## Integrating NPM
 
-Whereas libraries can currently reside within the application or the SDK, where application libraries take precedence over SDK libraries, we'd additionally like NPM modules within an application's `npm_modules` directory to take precedence over both of these locations.
+Whereas libraries can currently reside within the application or the SDK, where application libraries take precedence over SDK libraries, we'd additionally like NPM modules within an application's `node_modules` directory to take precedence over both of these locations.
 
 It should also be possible to distribute SDK libraries as NPM modules, and to develop NPM library modules at the application level, using NPM's [local-paths](https://docs.npmjs.com/files/package.json#local-paths) feature. The [global-install](https://github.com/BladeRunnerJS/brjs/issues/1) feature is somewhat incompatible with _local-paths_, but this is because [global-install is a misnomer](https://github.com/BladeRunnerJS/brjs/issues/1#issuecomment-66971922).
 
@@ -24,7 +24,7 @@ On the other hand, not having to re-implement the functionality present within [
 
 ## Using Browserify
 
-Given that BRJS / NPM inter-dependencies will not be supported, it becomes possible to use browserify to generate a single bundle containing all dependencies needed from the `npm_modules` directory. In theory, the following considerations would need to be adhered to to allow browserify to be made compatible with browser-modules:
+Given that BRJS / NPM inter-dependencies will not be supported, it becomes possible to use browserify to generate a single bundle containing all dependencies needed from the `node_modules` directory. In theory, the following considerations would need to be adhered to to allow browserify to be made compatible with browser-modules:
 
   1. The browserify module would need to be emitted before third-party libraries, so that it's version of `require` was ultimately replaced by browser-modules version.
   2. browser-modules would need to take a reference to the browserify version of `require`, and use it as a back-up when it was unable to handle a query.
