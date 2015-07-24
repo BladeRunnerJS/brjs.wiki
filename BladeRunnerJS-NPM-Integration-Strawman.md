@@ -33,5 +33,5 @@ NPM's [local-paths](https://docs.npmjs.com/files/package.json#local-paths) or [n
 
 ## Issues
 
-  1. Although the [global-install](https://github.com/BladeRunnerJS/brjs/issues/1) feature now allows the SDK to be independent of the apps, for NPM to work we'll at least need all apps to reside within the child directories of the SDK.
+  1. Users that take advantage of the [global-install](https://github.com/BladeRunnerJS/brjs/issues/1) feature to allow the SDK to be independent of the apps will need to set the `NODE_PATH` environment variable so that it points to `SDK/node_modules`.
   1. SDK libraries aren't currently plug-able as the model dictates that libraries are the directories beneath `SDK/sdk/libs/javascript` and `SDK/apps/<app>/libs`. The asset-location plug-ins are then each given a chance to describe the asset locations within a particular library directory (using `getAssetLocationDirectories()` and `getSeedAssetLocationDirectories()`), and can also work together with other plug-ins to provide these asset locations (via `allowFurtherProcessing()`).
