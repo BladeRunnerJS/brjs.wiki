@@ -21,6 +21,8 @@ Yes, since the [NPM patterns](https://github.com/dchambers/es6-module-patterns) 
   1. `br/presenter` -> `@brjs/presenter`
   1. `br/presenter/` -> `@brjs/presenter/src/`
 
+For many libraries this means that requiring the entire package (e.g. `@brjs/presenter`) will actually cause an error since we won't define `main` within `package.json`, and we won't have created an `index.js` either.
+
 #### How will we deal with the fact that a developer requiring a single file from the grid module won't want to have to deploy the entire package.
 
 Although NPM downloads packages atomically, Node.js allows you to require modules within a package using standard require-paths. Provided the bundling-tool understands this (e.g. 'browserify' or 'SystemJS Builder'), then only the modules a developer uses should be bundled.
