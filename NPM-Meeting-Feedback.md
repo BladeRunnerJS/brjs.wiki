@@ -12,14 +12,14 @@ Since we can't expect to get package names like `presenter` on NPM, we'll make u
 
 #### How will we deal with renaming issues when packages are migrated?
 
-As packages are migrated to NPM they will need to use the correct names for any NPM packages they depend on, so `require('@brjs/presenter/src/PresentationModel')` instead of `require('br/presenter/PresentationModel')`. However, existing BRJS libraries can continue to use the original name due to the availability of [require-path mapping rules](https://github.com/BladeRunnerJS/brjs/issues/1149) (e.g. `br/presenter` -> `@brjs/presenter`).
+As packages are migrated to NPM they will need to use the correct names for any NPM packages they depend on, so `require('@brjs/presenter/modules/PresentationModel')` instead of `require('br/presenter/PresentationModel')`. However, existing BRJS libraries can continue to use the original name due to the availability of [require-path mapping rules](https://github.com/BladeRunnerJS/brjs/issues/1149) (e.g. `br/presenter` -> `@brjs/presenter`).
 
 #### Will we run into problems due to NPM's different way of interpretting require-paths?
 
-Yes, since the [NPM patterns](https://github.com/dchambers/es6-module-patterns) require us to put source code into `src` yet our existing require-paths require the code to live immediately beneath the root of the package once converted to NPM. Again, we can fix using mapping rules, for example:
+Yes, since the [NPM patterns](https://github.com/dchambers/es6-module-patterns) require us to put source code into a source directory (e.g. `src` or `modules`) yet our existing require-paths require the code to live immediately beneath the root of the package once converted to NPM. Again, we can fix using mapping rules, for example:
 
   1. `br/presenter` -> `@brjs/presenter`
-  1. `br/presenter/` -> `@brjs/presenter/src/`
+  1. `br/presenter/` -> `@brjs/presenter/modules/`
 
 For many libraries this means that requiring the entire package (e.g. `@brjs/presenter`) will actually cause an error since we won't define `main` within `package.json`, and we won't have created an `index.js` either.
 
