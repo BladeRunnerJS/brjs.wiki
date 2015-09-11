@@ -82,9 +82,23 @@ To run BRJS from Eclipse:
 
 ## Notes for Windows Users
 
+The BladeRunnerJS source code is encoded in UTF-8, which is the default file encoding on Mac and Linux, but not on Windows. Development on Windows is possible, but requires that you manually configure your tool chain to use UTF-8 encoding.
+
+#### Git
+
+From within the `brjs` repository, type:
+
+```bash
+git config gui.encoding utf-8
+```
+
 ### Eclipse
 You will need to change your encoding to UTF-8, like so:
 Windows > Preferences > General > Content Types, set UTF-8 as the default encoding for all content types.
+
+### Other Text Editors
+
+If you plan to edit using any other text editors, you'll need to ensure that these editors have also been configured to read and write files in UTF-8 format.
 
 ### Git pull aborted: filename too long
 If you encounter this issue when doing a pull, you will need to enable the `longpaths` property in Git:
