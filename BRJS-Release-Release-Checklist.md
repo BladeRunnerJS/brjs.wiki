@@ -3,7 +3,7 @@
 - [ ] Remove all Huboard (`X - ABCDE`) labels
 - [ ] Make sure all issues are closed and have the correct labels (`bug`, `feature` etc.)
 - [ ] Create the release note files, ensuring the release JSON has the correct milestone
-- [ ] (if applicable) Merge from `develop` (or the relevant release branch) into master
+- [ ] Merge from `develop` (or the relevant release branch) into master (if applicable)
 - [ ] Create an annotated tag for the new release in the format v`VERSION` (e.g. `v0.14`) and push this to GitHub
 - [ ] Trigger the release stage in Go which will build the GitHub release
 - [ ] Sanity check the GitHub release page
