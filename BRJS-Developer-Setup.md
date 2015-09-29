@@ -68,7 +68,7 @@ To run BRJS from Eclipse:
 - Scroll up to the 'Java Application' section and click the 'new' icon in the top-left.
 - Browse to the 'brjs-runner' project.
 - For the class, click the 'Search...' button and select the 'CommandRunner' class.
-- On the 'Arguments' tab type `. serve` into the 'Program arguments' input box
+- On the 'Arguments' tab type `. . serve` into the 'Program arguments' input box
 - Select the 'Other' radio-button in the 'Working directory' section, click either the 'Workspace...' or 'File System...' button, and navigate to the root of SDK structure you'd like to test with.
 - Click 'Apply' to save your changes, and 'Run' to use your new run configuration.
 
