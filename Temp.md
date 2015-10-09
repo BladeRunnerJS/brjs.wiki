@@ -1,5 +1,5 @@
 ```js
-var render = require('render-util');
+var component = require('component-util');
 
 describe('counter', function() {
 	it('displays the start index within a button', function() {
@@ -10,13 +10,13 @@ describe('counter', function() {
 	it('updates the counter when clicked', function() {
 		let counter = component(<counter index=10/>);
 		counter.render().onClick();
-		expect(counter.render()).toEqual(<button>11</button>);
+		expect(counter).toEqual(component(<counter index=11/>));
 	});
 });
 ```
 
 ```js
-var render = require('render-util');
+var component = require('component-util');
 
 describe('list', function() {
 	it('shows the selected item from the list', function() {
@@ -32,18 +32,13 @@ describe('list', function() {
 	it('updates the selected item when an item from the list is clicked', function() {
 		let list = component(<list-selector items=['one', 'two'], selected='two'>);
 		list.render().query('option:first-child').onClick();
-		expect(counter.render()).toEqual(
-			<select>
-				<option value='one' selected>
-				<option value='two'>
-			</select>
-		);
+		expect(counter).toEqual(component(<list-selector items=['one', 'two'], selected='one'>));
 	});
 });
 ```
 
 ```js
-var render = require('render-util');
+var component = require('component-util');
 
 describe('auto-counter', function() {
 	it('renders the counter starting at zero', function() {
