@@ -59,8 +59,8 @@ React Testing Primitives:
   2. `shallowRender(C) -> SRR` (provided by [react-addons-test-utils](https://www.npmjs.com/package/react-addons-test-utils))
   3. `create(SRR) -> C`
   4. `diff(C1, C2)`
-  5. `diff(RR1, RR2)`
+  5. `diff(RR1, RR2)` (provided by [unexpected-react-shallow](https://www.npmjs.com/package/unexpected-react-shallow))
   6. `diff(SRR1, SRR2)` (provided by [unexpected-react-shallow](https://www.npmjs.com/package/unexpected-react-shallow))
   7. `find(C, selector) -> C` (provided by [teaspoon](https://www.npmjs.com/package/teaspoon))
-  8. `find(RR, selector) -> SRR` (provided by [rquery](https://github.com/percyhanna/rquery))
-  9. `find(SRR, selector) -> SRR`
+  8. `find(RR, selector) -> RR` (provided by [rquery](https://github.com/percyhanna/rquery))
+  9. `find(SRR, selector) -> SRR` (provided by [rquery](https://github.com/percyhanna/rquery))
