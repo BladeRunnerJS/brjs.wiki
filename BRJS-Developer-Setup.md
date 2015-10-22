@@ -26,7 +26,7 @@ BRJS is written and compiled using Java 8, but we distribute it and run the test
 
 ## Get the Source
 - Clone the BRJS repo
- - `git clone git@github.com:BladeRunnerJS/brjs.git`
+ - `git clone https://github.com/BladeRunnerJS/brjs.git`
 - See what branches we have available
  - `git branch -a`
 - Set up the submodules
