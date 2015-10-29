@@ -49,9 +49,8 @@ The below is an adaptation from the [Git Flow](http://nvie.com/posts/a-successfu
 
 | Branch | Notes |
 | ------ | ----- |
-| master | - The stable branch <br> - This is where we release from <br> - **No one should commit here, only merge** |
-| develop | - This is where all the ~~magic~~ development happens <br> - This is a permanent branch for day-to-day development work |
-| feature-X | - A branch off of the **develop** branch to develop a particular feature which makes sense to do in a separate branch |
+| master | - The stable branch <br> - This is where we release from <br> - **No one should commit here, only merge features branches in to it** |
+| feature-X | - A branch off of the **master** branch to develop a particular feature or fix |
 
 ![](img/git-workflow/workflow.png)
 
@@ -59,13 +58,12 @@ The below is an adaptation from the [Git Flow](http://nvie.com/posts/a-successfu
 
 ## Core Team
 
-- Pull requests should be made for feature branches -> develop
-- Pull requests are always made for merges from **develop** to **master**
+- Pull requests should be made for feature branches -> master
 - This is where we can then add release notes, capture any notes related to the merge etc.
 
 ## External Pull Requests
 
-- These should be merged in to **develop** and tied in to a release as with any other feature
+- These should be merged in to **master** and tied in to a release as with any other feature
 
 ## Versioning & Releasing
 
@@ -73,15 +71,13 @@ The below is an adaptation from the [Git Flow](http://nvie.com/posts/a-successfu
  - This results in a version that looks like: <last-tag-name>-<commits-since-tag>-<commit-hash>
  - The build will automagically do this and the version will be calculated the same on a dev machine as in CI.
 - To release:
- - We merge the current **develop** codebase in to **master**. 
  - We tag the current commit with a tag to represent the version (e.g. 0.1).
  - When any build is run, the version is calculated as 0.1-0-abcdefg
  - If anyone checks in to the branch without creating a new tag (e.g. for a minor release note change) - the version becomes 0.1-1-xyzabc.
- - **Develop should always be ahead of master since no one should check in to master - if they do it gets merged to develop.**
  - We can then, optionally, upload a binary in GitHub and add release notes in GitHub’s Releases section.
 
 ## CI
-- We will have CI builds set up for master and develop
+- We will have CI builds set up for master
 - CI will not run for feature branches, unless we know its going to be a relatively long lived branch with alot of people working on the branch.
 
 ## Other Workflow Notes
