@@ -10,10 +10,11 @@ While it would seem to be possible to use Rollup (which has a very good plugin A
 
   1. That we finish making all dependent testing infrastructure available in NPM.
   2. That we switch to the programmatic service API &mdash; this can be still be configured with aliases in BRJS.
-  3. That we provide a better inclusion story than `npm.react` and `unbundled-resources`, and that this inclusion story:
+  3. That we determine the best compatible I18N micro-library, and create a wrapper so that code internationalized with that library will continue to be internationalized within BRJS.
+  4. That we provide a better inclusion story than `npm.react` and `unbundled-resources`, and that this inclusion story:
     1. Doesn't require people to change how they require existing libraries since that will lead to backwards compatibility issues.
     2. Allows non NPM users to continue consuming our libraries.
     3. Allows NPM users to include additional NPM libraries over and above the ones we ship BRJS with.
-  4. Move all of our libraries to NPM.
+  4. That,finally, we move all of our libraries to NPM.
 
-1, 2 & 4 were already things we were planning on working on as part of the [NPM Support Milestone](https://github.com/BladeRunnerJS/brjs/milestones/NPM%20Support), so our plan now is to make these the highest priority so we can get people making increased use of NPM as soon as possible.
+1, 2 & 5 were already things we were planning on working on as part of the [NPM Support Milestone](https://github.com/BladeRunnerJS/brjs/milestones/NPM%20Support), so our plan now is to make these and the issues the highest priority so we can get people making increased use of NPM as soon as possible.
