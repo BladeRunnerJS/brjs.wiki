@@ -14,5 +14,6 @@ While it would seem to be possible to use Rollup (which has a very good plugin A
     1. Doesn't require people to change how they require existing libraries since that will lead to backwards compatibility issues.
     2. Allows non NPM users to continue consuming our libraries.
     3. Allows NPM users to include additional NPM libraries over and above the ones we ship BRJS with.
+  4. Move all of our libraries to NPM.
 
-The first two of these items were already things we were planning on working on as part of the [NPM Support Milestone](https://github.com/BladeRunnerJS/brjs/milestones/NPM%20Support), so our plan now is to make these the highest priority so we can get people making increased use of NPM as soon as possible.
+1, 2 & 4 were already things we were planning on working on as part of the [NPM Support Milestone](https://github.com/BladeRunnerJS/brjs/milestones/NPM%20Support), so our plan now is to make these the highest priority so we can get people making increased use of NPM as soon as possible.
