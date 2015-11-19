@@ -17,4 +17,12 @@ While it would seem to be possible to use Rollup (which has a very good plugin A
     3. Allows NPM users to include additional NPM libraries over and above the ones we ship BRJS with.
   4. That,finally, we move all of our libraries to NPM.
 
-1, 2 & 5 were already things we were planning on working on as part of the [NPM Support Milestone](https://github.com/BladeRunnerJS/brjs/milestones/NPM%20Support), so our plan now is to make these and the issues the highest priority so we can get people making increased use of NPM as soon as possible.
+1, 2 & 5 were already things we were planning on working on as part of the [NPM Support Milestone](https://github.com/BladeRunnerJS/brjs/milestones/NPM%20Support), so our plan now is to make these and the additional issues the highest priority so we can get people making increased use of NPM as soon as possible.
+
+The minimal NPM support is just a first step, and won't include support for libraries that need the following:
+
+  * HTML Resource Service (HTML can instead be required as text, and `innerHTML`ed into an element).
+  * XML Resource Service (libraries needing this service won't be converted)
+  * Non-service aliases.
+
+As a consequence of these omissions, some libraries (e.g. 'grid') won't be converted in this initial release.
