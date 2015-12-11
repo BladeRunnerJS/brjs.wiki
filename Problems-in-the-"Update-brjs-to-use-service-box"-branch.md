@@ -23,7 +23,7 @@ var syncResolve = require('syncResolve');
 
 ```
 
-It is important that the following lines are invoked **before** any service is required
+It is important that the following lines are invoked **before** any service is required:
 ```javascript
 // During the setUp
 ServicePopulator.populate();
@@ -31,7 +31,7 @@ syncResolve(function() {
 	return serviceBox.resolveAll();
 });
 ```
-Since the tests need a clean set up it is important to remove all services and its factories
+Since the tests need a clean set up it is important to remove all services and its factories:
 ```javascript
 // During the tearDown
 serviceBox.factories = {};
