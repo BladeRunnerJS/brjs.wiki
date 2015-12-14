@@ -17,7 +17,7 @@ This raises two issues:
 It is necessary to ensure that both of the methods above are called. This is done as follos:
 
 ```javascript
-var ServicePopulator = require('br/servicepopulator/ServicePopulator');
+var servicePopulator = require('br/servicepopulator/ServicePopulator');
 var serviceBox = require('br/servicebox/serviceBox');
 var syncResolve = require('syncResolve');
 
@@ -26,7 +26,7 @@ var syncResolve = require('syncResolve');
 It is important that the following lines are invoked **before** any service is required:
 ```javascript
 // During the setUp
-ServicePopulator.populate();
+servicePopulator.populate();
 syncResolve(function() {
 	return serviceBox.resolveAll();
 });
