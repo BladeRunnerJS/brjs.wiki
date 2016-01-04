@@ -14,7 +14,7 @@ This raises two issues:
 - Since the old ServiceRegistry is used synchronously, it is necessary to force a synchronous resolution of the dependencies so that we can ensure that the services are initialized when they are called. Internally this is done by forcing the promises to return their value, which can make the code crash if we try to force this on a service that cannot be resolved synchronously.
 
 ## Solution
-It is necessary to ensure that both of the methods above are called. This is done as follos:
+It is necessary to ensure that both of the methods above are called. This is done as follows:
 
 ```javascript
 var servicePopulator = require('br/servicepopulator/ServicePopulator');
