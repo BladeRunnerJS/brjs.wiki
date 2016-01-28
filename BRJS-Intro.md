@@ -38,6 +38,25 @@ Additionally, model instantiation is also sometimes initiated by `BRJSDevServlet
 
 Because the BRJS model isn't thread-safe, but Java Servlets are required to be thread-safe, model initialization and model acquisition are performed using `ThreadSafeStaticBRJSAccessor`, using its `initializeModel()` and `aquireModel()` methods.
 
+## Asset Discovery
+
+Some parts of the model are discovered using plug-ins rather than by the core BRJS code. To understand this better, consider this diagram which shows some of the parts of the model that are discovered by core code:
+
+![BRJS Image Model](https://raw.githubusercontent.com/wiki/BladeRunnerJS/brjs/img/brjs-intro/brjs-object-model.png)
+
+Some things to note here:
+
+  1. Each box in this diagram is a node in the object model, and as such implements `Node`.
+  2. The yellow nodes are able to contain JavaScript and non-JavaScript assets, and implement `AssetContainer`.
+  3. Nodes with red text are able to have bundles generated for them, and implement `BundlableNode`.
+  4. Nodes with underlined red text have index pages that can be served to the browser, and implement `BrowsableNode`.
+
+The JavaScript and non-JavaScript assets within each _asset-container_ can be accessed using the `AssetContainer.assets()` method, but the asset containers use the registered `AssetPlugin` instances to actually find these assets. The `AssetPlugin` interface has a single `discoverFurtherAssets()` method that allows each asset plug-in the chance to discover leaf node assets within a directory (using the `registerAsset()` call-back), or completely new directories to discover assets within (using the `discoverFurtherAssets()` call-back).
+
+When an asset plug-in invokes the `discoverFurtherAssets()` call-back, this in turn causes `discoverFurtherAssets()` to be invoked on each asset plug-in for this newly discovered directory. In this way, the various asset plug-ins are able to work together in concert to discover the complete set of assets available within each asset container. At present, asset plug-ins that discover leaf nodes are distinct from asset plug-ins that discover directory structures, but this isn't required.
+
+Because the original BladeRunner had some complex rules for how how JavaScript modules implicitly depend on any resources within the same directory and any parent directories, or the asset-container `resources` directory, and since thirdparty global libraries and NPM libraries require different rules again, the plug-ins take advantage of the modelling power of the asset-graph to create assets that don't tie to any asset files (like directory assets), but which allow plug-ins to ensure that any implicit asset dependencies will be correctly represented.
+
 ## Bundle Set Creation
 
 The bundle-set is the collection of assets (JavaScript and non JavaScript files) that are reachable in the asset-graph from a set of seed assets. These seed assets are determined by starting with the seed assets for the aspect, workbench, test, or whatever you need a bundle for, and by walking the asset-graph until we find everything.
