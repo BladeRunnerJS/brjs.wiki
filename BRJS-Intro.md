@@ -133,23 +133,71 @@ The final two differences are needed because BRJS apps can be deployed as a set 
 The BRJS server is implemented as a Java servlet and servlet filter that handles all of the requests running through the Java App server they are used on. The server takes care of setting things like the `Content-Type` and `Cache-Control` headers, but leaves all content provision to the content plug-ins.
 
 
+## Content Plugins
+
+In addition to generating bundles of the files within bundle-sets its given, content plug-ins are also required to list the complete set of valid content paths they can accept for a given bundle-set (using `getValidContentPaths()`) so that BRJS apps can be exported to a set of flat files.
+
+Additionally, the `getValidContentPaths()` method is also key to allowing content plug-in composition. Content-types like `text/javascript` and `text/css` can end up with multiple content plug-ins of the same type, yet it's useful (e.g. for minification and sourcemaps reasons) to wrap the output of all of these plug-ins into a single composite bundle.
+
+
 ## Tag Handlers
 
-TODO...
+Tag handler plug-ins allow logical tags (e.g. `<@css.bundle theme="dark"@>`) to be used to make the browser load content from the server. When the server sees a logical tag like this, it has the appropriate tag-handler plug-in provide replacement content for that tag, for example:
+
+~~~html
+<link rel="stylesheet" href="v/dev/css/common/bundle.css"/>
+<link rel="stylesheet" title="standard" href="v/dev/css/dark/bundle.css"/>
+~~~
+
+They are handy because they allow us to hide implementation details like the particular URLs that need to be used from the end-developer, and allow the developer to focus only on their unique requirements, like the theme they want to use. Most plug-ins that implements `ContentPlugin` will also implement `TagHandlerPlugin`, simplifying how requests to the content plug-in are added to the developer's index page.
+
 
 ## Ad-Hoc Require Paths
 
-TODO...
+Although asset plug-ins are typically responsible for discovering all assets, developers occasionally need to refer to logical assets using a require-paths that an asset plug-in might not be able to predict ahead of time.
+
+When this is the case, a `RequirePlugin` can be used. These allow developers to use require-paths of the form `<require-plugin-name>!<require-plugin-path>`. When a require-path like this is seen by BRJS then it directs the request to the relevant plug-in using `RequirePlugin.getAsset()`.
+
+
+## Plugin Creation & Registration
+
+A plug-in is a Jar file containing a number of classes, with one or more of those classes implementing one of the `Plugin` interfaces, for example:
+
+  * `CommandPlugin`
+  * `AssetPlugin`
+  * `ContentPlugin`
+  * `TagHandlerPlugin`
+  * `RequirePlugin`
+  * `MiniferPlugin`
+  * `ModelObserverPlugin`
+
+The various plug-in classes provided by a plug-in must be separately registered by adding their fully qualified package names to the relevant BRJS service manifest &mdash; there is one manifest per plug-in class type, for example `META-INF/services/org.bladerunnerjs.api.plugin.CommandPlugin`.
+
+The ordering of these lists may or may not be significant, depending on the plug-in class. Although having separate lists gives us more control over order, in retrospect this was probably a mistake since it makes it harder to just drop a plug-in into a system.
+
+## Plugin Initialization
+
+Plug-ins present an initialization dilemma because they depend on the model, yet are a part of that model. To overcome the circular dependency issues this naturally creates, each plug-in interface has its methods classified as follows:
+
+  1. **Identifier methods**: Can be invoked prior to the plug-in being initialized with the model (via `Plugin.setBRJS()`).
+  2. **General methods**: May depend on the model depending on the implementation of the plug-in.
+
+This separation is helpful because it allows us to initialize plug-ins on an as needed basis, avoiding the dependency resolution dead-locks we otherwise see. This works by having a virtual plug-in wrapper for each plug-in interface (e.g. `VirtualProxyCommandPlugin`) that proxies all of the methods through to the real plug-in, but which avoids initializing the plug-in with the model until a general method is invoked.
+
 
 ## Tries
 
-TODO...
+Unlike CommonJs files, which have `require()` methods that indicate the exact locations at which require-paths may be found, namespaced scripts, HTML templates, XML configuration files & HTML index pages are able to contain require-paths (or dotted notation class references) at any point within the file. Scanning files like this using conventional approaches is way too slow, so something more exotic is needed.
+
+We use a type of [Trie](https://en.wikipedia.org/wiki/Trie) called a [Suffix Tree](https://en.wikipedia.org/wiki/Suffix_tree) to allow us to do this. The `Trie<T>` class we use for this purpose is a generic container similar in nature to a map of type `Map<T>`, in that you can add keys to it (using `void add(String key, T value)`), and then efficiently ask whether those keys are present (via `boolean containsKey(String key)`).
+
+The difference to a map though is that the trie is able to find all of the keys within a string simultaneously, at no additional cost, and this is done using the `List<T> getMatches(Reader reader)` method.
+
+Population of the trie is done by adding all assets (using `AssetContainer.assets()`) for all in-scope asset-containers (using `AssetContainer.scopeAssetContainers()`). Once this is done it allows a `LinkedAsset` to implement `getDependentAssets()` by simply returning the result of `Trie.getMatches()`.
 
 
 ## Memoization Vs Testing
 
-TODO...
+Although memoization is necessary for performance, it can lead to subtle bugs that aren't spotted by our unit tests. To reduce the chance that this can happen we co-opt Java's [SecurityManager](https://docs.oracle.com/javase/7/docs/api/java/lang/SecurityManager.html) to act as a cache-invalidation checker, by having it throw an error if a read file lies outside all the declared directories of all of the `MemoizedValue.value()` invocations currently within the call-stack.
 
----
-
-TODO: talk about the fact that content plug-ins describe every path they can support for flat-file export, but also so that we can support composite plug-ins.
+This approach has worked well, though we still occasionally see caching bugs despite this mechanism. On the other hand, when the `SecurityManager` does catch cache invalidation bugs, it's quite tricky to determine which of the `MemoizedValue.value()` invocations within the call-stack are responsible (though this could probably be improved by printing it's unique object identifier).
