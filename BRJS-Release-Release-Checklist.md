@@ -5,7 +5,7 @@
 - [ ] Create the release note files, ensuring the release JSON has the correct milestone
 - [ ] Merge from `develop` (or the relevant release branch) into master (if applicable)
 - [ ] Create an annotated tag for the new release in the format v`VERSION` (e.g. `v0.14`) and push this to GitHub
-- [ ] Trigger the release stage in Go which will build the GitHub release
+- [ ] Trigger the jenkins release stage, which will build the GitHub release
 - [ ] Sanity check the GitHub release page
 - [ ] Upload the new version of the [API docs](//github.com/BladeRunnerJS/brjs-api-docs) and update the 'latest' symlink
 - [ ] Close the milestone
