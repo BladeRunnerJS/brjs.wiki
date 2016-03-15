@@ -1,4 +1,3 @@
-# Debugging brjs when running an application
 In order to debug brjs (the java code, not the javascript code) when running an application, use the command 
 
 ```bash
