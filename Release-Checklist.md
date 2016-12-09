@@ -12,6 +12,6 @@
 - Create a pull request from `develop` -> `master` so it can be QA'd and reviwed.
 - Once the pull request has been merged across to `master` make sure the build for `master` is green and create an annotated tag for the release version.
  - `git tag -a vX.Y -m 'BladeRunnerJS version X.Y'; git push origin vX.Y`
-- Trigger the `deploy` task in Go. This will generate the release notes from the freeform .md file in 'releases' along with the issues from the release milestone(s).
+- Trigger the `deploy` task in Jenkins. This will generate the release notes from the freeform .md file in 'releases' along with the issues from the release milestone(s).
 - Push a new version of the Java and JS API docs to the 'brjs-api-docs' repo. These can either be copied from the zip that's automatically pushed to GitHub or from a version built manually using the new tag.
  - JS docs should go in '/vX.Y/js' and Java docs in '/vX.Y/java'.
